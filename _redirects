@@ -1,0 +1,51 @@
+# Short addresses that send visitors to another site. One rule per line:
+# the address on this site, where it goes, and 302 (a temporary redirect).
+# /tutorial is served from tutorial/index.html, /tutorial/vibe-coding from
+# tutorial/vibe-coding/index.html and each module from its own folder inside
+# it, no rule needed.
+
+# These pages are kept together in pages/ to keep the project tidy, but their
+# addresses don't have "pages" in them. For each page: every other way to write
+# the address goes to /name/, and 200 shows the file from pages/ there.
+/profile /profile/ 301
+/profile/index.html /profile/ 301
+/profile/ /pages/profile/ 200
+/pages/profile /profile/ 301
+/pages/profile/ /profile/ 301
+/contact /contact/ 301
+/contact/index.html /contact/ 301
+/contact/ /pages/contact/ 200
+/pages/contact /contact/ 301
+/pages/contact/ /contact/ 301
+/links /links/ 301
+/links/index.html /links/ 301
+/links/ /pages/links/ 200
+/pages/links /links/ 301
+/pages/links/ /links/ 301
+/privacy /privacy/ 301
+/privacy/index.html /privacy/ 301
+/privacy/ /pages/privacy/ 200
+/pages/privacy /privacy/ 301
+/pages/privacy/ /privacy/ 301
+/cookies /cookies/ 301
+/cookies/index.html /cookies/ 301
+/cookies/ /pages/cookies/ 200
+/pages/cookies /cookies/ 301
+/pages/cookies/ /cookies/ 301
+
+# README.md is for the GitHub page, not the website. Cloudflare Pages
+# follows a redirect even when the file exists, so visitors never see it.
+/README.md / 301
+
+# .gitignore is for git, not the website.
+/.gitignore / 301
+
+# The languages table on /profile links to each language's official documentation.
+/python_page https://docs.python.org/3/ 302
+/html_page https://developer.mozilla.org/en-US/docs/Web/HTML 302
+/css_page https://developer.mozilla.org/en-US/docs/Web/CSS 302
+/js_page https://developer.mozilla.org/en-US/docs/Web/JavaScript 302
+/c_page https://en.cppreference.com/w/c 302
+/cpp_page https://en.cppreference.com/w/cpp 302
+/php_page https://www.php.net/docs.php 302
+/swift_page https://www.swift.org/documentation/ 302

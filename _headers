@@ -1,0 +1,29 @@
+# Security headers Cloudflare Pages adds to every page and file.
+#
+# The Content-Security-Policy lets the browser load scripts, styles, fonts
+# and images from this site only. The one inline script, the line in every
+# page's <head> that notes scripts are on, is allowed by its sha256 hash. If
+# it changes by a single character, its hash here must be recomputed.
+#
+# connect-src and form-action also name the email service, so that the sign-up
+# form can send an address there. Nothing is loaded from it.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-WZRJfWvsnNCPcxzZwvyhovnZGqhZaC+8gPGPRbx6wTk='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://app.kit.com; object-src 'none'; base-uri 'self'; form-action https://app.kit.com; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# Styles, scripts, fonts and images are checked with the server on every
+# visit, so a change shows up at once.
+/static/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Keep the pages.dev copies of the site out of search results.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

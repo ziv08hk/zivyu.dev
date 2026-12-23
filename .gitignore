@@ -1,0 +1,53 @@
+# Only what the live website needs goes to GitHub.
+# Everything at the top level is ignored, then the site's own files and
+# folders are let back in. Notes (*.md), AI tool files (.claude/), logo
+# masters (logo/), previews (md-preview/), backups and anything new stay on
+# this computer unless a line below lets them in.
+/*
+
+# Pages and site files. README.md is for the GitHub page only;
+# _redirects sends /README.md to the home page on the live site.
+!/.gitignore
+!/README.md
+!/LICENSE
+!/index.html
+!/404.html
+!/pages/
+!/tutorial/
+!/robots.txt
+!/.well-known/
+!/sitemap.xml
+!/_redirects
+!/_headers
+!/favicon.ico
+!/favicon.svg
+!/apple-touch-icon.png
+
+# Styles, scripts and the self-hosted fonts the CSS loads. Each font's
+# licence sits in its own folder.
+!/static/
+
+# Images: the photos, a share image once added, and the small drawings the
+# pages and styles load.
+/static/image/*
+!/static/image/me.jpg
+!/static/image/me-*.jpg
+!/static/image/me-*.webp
+!/static/image/me-*.png
+!/static/image/share.png
+!/static/image/chevron.svg
+!/static/image/cross.svg
+!/static/image/highlight.svg
+!/static/image/tick.svg
+!/static/image/tick-ink.svg
+
+# Inside the folders above: no notes, OS files or editor leftovers
+*.md
+!/README.md
+.DS_Store
+._*
+Thumbs.db
+*~
+*.bak
+.env
+.env.*

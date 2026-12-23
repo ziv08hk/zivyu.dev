@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6: Ship safely | Vibe coding pack | Ziv Yu</title>
+<meta name="description" content="Module 6 of my free vibe coding pack: checkpoints and keeping agents off production, controlling credit and token costs, and deploying in week one.">
+<meta property="og:title" content="Module 6: Ship safely | Vibe coding pack | Ziv Yu">
+<meta property="og:description" content="Module 6 of my free vibe coding pack: checkpoints and keeping agents off production, controlling credit and token costs, and deploying in week one.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ziv Yu">
+<meta property="og:url" content="https://zivyu.dev/tutorial/vibe-coding/ship-safely/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://zivyu.dev/tutorial/vibe-coding/ship-safely/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/young-serif/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/figtree/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css?v=5">
+<link rel="stylesheet" href="/static/pages.css?v=5">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="book" id="top">
+  <header class="head">
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 176 177.44" aria-hidden="true"><path fill="#17753d" d="M18 141.44 H158 A18 18 0 0 1 158 177.44 H18Z"/><path fill="currentColor" d="M5.96 18.06 A70.31 70.31 0 0 1 100.04 18.06 A34.31 34.31 0 0 0 145.96 18.06 A18 18 0 0 1 170.15 44.72 L30.15 172.72 A18 18 0 0 1 5.85 146.15 L100.86 59.29 A70.31 70.31 0 0 1 75.96 44.81 A34.31 34.31 0 0 0 30.04 44.81 A18 18 0 0 1 5.96 18.06Z"/></svg><span>Ziv Yu</span></a>
+    <ul class="links"><li><a href="/">Home</a></li><li><a href="/tutorial/" aria-current="true">Tutorials</a></li><li><a href="/profile/">Profile</a></li><li><a href="/contact/">Contact</a></li></ul>
+    <a class="pill lime" href="/tutorial/vibe-coding/">Start the free pack</a>
+  </header>
+  <nav class="tabs numbers" aria-label="Modules"><ul><li><a href="/tutorial/vibe-coding/plan/"><span class="vh">Module </span>1<span class="vh">: Plan before the first prompt</span></a></li><li><a href="/tutorial/vibe-coding/tell-the-ai/"><span class="vh">Module </span>2<span class="vh">: Tell the AI what you want</span></a></li><li><a href="/tutorial/vibe-coding/prove-it-works/"><span class="vh">Module </span>3<span class="vh">: Prove it works</span></a></li><li><a href="/tutorial/vibe-coding/debug/"><span class="vh">Module </span>4<span class="vh">: Debug without the fix loop</span></a></li><li><a href="/tutorial/vibe-coding/secure/"><span class="vh">Module </span>5<span class="vh">: Keep it secure</span></a></li><li><a href="/tutorial/vibe-coding/ship-safely/" aria-current="page"><span class="vh">Module </span>6<span class="vh">: Ship safely</span></a></li><li><a href="/tutorial/vibe-coding/run-without-you/"><span class="vh">Module </span>7<span class="vh">: Let it run without you</span></a></li></ul></nav>
+  <main id="main">
+    <nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tutorial/">Tutorials</a></li><li><a href="/tutorial/vibe-coding/">Vibe code like an engineer</a></li><li aria-current="page">Module 6</li></ol></nav>
+    <header class="wrap mod-top">
+      <div><h1><span class="soft">Module 6</span> Ship safely</h1>
+      <p class="lead">Until now, a mistake only cost you time. Once your app is live, it can cost you data, money and customers. The three tutorials here keep that cost small.</p>
+      <p class="meta">3 tutorials, about 6 minutes to read</p></div>
+      <div class="cover-card"><svg class="cover" viewBox="0 0 480 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#f79a78" d="M0 0H480V250H0Z"/><path fill="none" stroke="#ee8661" stroke-width="54" stroke-linecap="round" d="M-20 40C60 130 180 -10 280 50S430 120 520 20"/><g><path fill="#a5d8d6" d="M-0.6 190.8L4.1 188.5L8.7 186.7L13.2 185.0L17.8 183.7L22.4 182.6L27.0 181.8L31.7 181.5L36.4 181.6L41.1 182.2L45.9 183.4L50.8 185.1L55.6 187.2L60.5 189.6L65.3 192.1L70.0 194.0L74.7 195.5L79.4 196.7L84.0 197.5L88.7 198.0L93.3 198.2L98.0 198.2L102.6 197.8L107.3 196.9L112.0 195.6L116.7 193.7L121.4 191.1L126.1 188.5L130.7 186.2L135.2 184.3L139.8 182.9L144.4 182.0L149.0 181.7L153.6 181.7L158.2 182.2L162.7 183.0L167.3 184.1L171.8 185.4L176.2 187.0L180.6 189.1L184.8 191.3L189.1 193.2L193.5 195.0L197.9 196.5L202.3 197.8L206.8 198.7L211.4 199.0L216.0 198.9L220.7 198.2L225.3 196.9L230.0 195.1L234.8 192.9L239.5 190.4L244.1 187.9L248.7 186.0L253.3 184.6L257.8 183.5L262.4 182.8L267.0 182.3L271.6 182.1L276.2 182.1L280.9 182.5L285.7 183.3L290.4 184.6L295.3 186.4L300.1 188.9L304.9 191.6L309.6 193.9L314.4 195.8L319.1 197.3L323.8 198.2L328.5 198.6L333.1 198.6L337.8 198.2L342.5 197.4L347.2 196.3L351.9 195.0L356.6 193.2L361.3 191.0L365.9 188.7L370.5 186.7L375.1 185.0L379.7 183.5L384.3 182.3L388.9 181.6L393.6 181.3L398.2 181.5L402.9 182.3L407.5 183.5L412.1 185.2L416.6 187.2L421.0 189.6L425.3 192.0L429.6 193.9L433.9 195.4L438.2 196.5L442.6 197.4L447.1 198.1L451.6 198.4L456.2 198.5L460.8 198.1L465.5 197.2L470.2 195.7L474.9 193.7L479.6 191.0L479.3 196.1L478.9 201.1L478.7 206.2L478.7 211.2L478.9 216.2L479.4 221.2L480.0 226.1L480.5 231.1L480.8 236.0L480.9 240.9L480.8 245.8L480.7 250.7L475.6 251.1L470.6 251.3L465.5 251.3L460.4 251.1L455.3 250.8L450.2 250.5L445.1 250.2L440.0 250.1L434.9 250.1L429.8 250.1L424.7 250.1L419.5 249.9L414.4 249.6L409.3 249.3L404.2 248.9L399.1 248.7L394.0 248.6L388.9 248.8L383.9 249.1L378.8 249.6L373.8 250.1L368.7 250.5L363.7 250.7L358.7 250.7L353.7 250.7L348.8 250.6L343.8 250.5L338.9 250.6L333.9 250.7L329.0 250.9L324.1 251.0L319.2 250.9L314.3 250.6L309.4 250.2L304.6 249.7L299.7 249.2L294.8 248.8L289.9 248.7L285.0 248.8L280.2 249.0L275.3 249.3L270.4 249.6L265.4 249.8L260.5 249.8L255.6 249.8L250.6 249.8L245.7 249.9L240.7 250.1L235.7 250.5L230.7 250.8L225.7 251.2L220.7 251.4L215.6 251.4L210.5 251.1L205.5 250.7L200.4 250.2L195.3 249.8L190.2 249.5L185.1 249.3L180.0 249.3L174.8 249.4L169.7 249.5L164.6 249.5L159.5 249.4L154.4 249.2L149.2 249.0L144.1 249.0L139.0 249.1L134.0 249.5L128.9 250.0L123.8 250.5L118.8 250.9L113.7 251.2L108.7 251.3L103.7 251.2L98.7 250.9L93.7 250.6L88.8 250.4L83.8 250.2L78.9 250.2L74.0 250.2L69.1 250.2L64.2 250.1L59.3 249.8L54.4 249.4L49.5 249.0L44.6 248.7L39.7 248.6L34.9 248.7L30.0 249.0L25.1 249.4L20.2 249.9L15.3 250.3L10.4 250.6L5.5 250.7L0.6 250.6L1.0 245.7L1.3 240.8L1.4 235.9L1.2 230.9L0.8 226.0L0.2 221.0L-0.3 216.0L-0.7 211.0L-0.8 206.0L-0.8 200.9L-0.6 195.8L-0.6 190.8Z"/><path fill="#fff" d="M129.2 133.7L134.5 134.2L139.8 134.8L145.2 135.5L150.5 136.3L155.9 137.0L161.3 137.6L166.6 138.0L172.0 138.1L177.5 138.0L182.9 137.9L188.3 137.8L193.7 137.9L199.1 138.1L204.5 138.6L209.9 139.0L215.2 139.5L216.9 134.9L218.5 130.2L220.0 125.6L221.6 120.9L223.3 116.2L225.3 111.5L227.4 106.7L229.5 102.0L231.5 97.3L233.5 92.6L235.3 87.9L237.0 83.2L238.8 78.6L240.8 73.9L242.9 69.3L245.3 64.8L247.0 69.4L248.9 74.0L251.1 78.8L253.5 83.6L256.0 88.4L258.5 93.3L260.9 98.3L263.2 103.2L265.3 108.1L267.5 112.9L269.7 117.8L272.0 122.6L274.4 127.3L276.7 131.9L279.0 136.5L281.0 141.0L286.2 140.2L291.3 139.4L296.5 138.7L301.6 138.2L306.8 137.7L311.9 137.2L317.0 136.6L322.2 135.8L327.3 134.9L332.4 134.0L337.6 133.2L342.7 132.6L347.8 132.2L353.0 132.0L358.1 132.0L363.3 132.0L360.9 136.3L358.3 140.6L355.7 144.8L352.9 149.1L350.1 153.4L347.4 157.7L344.8 162.1L342.4 166.5L340.2 170.9L338.1 175.4L335.9 179.9L333.7 184.5L331.4 189.0L328.8 193.6L323.7 193.6L318.6 193.5L313.5 193.4L308.4 193.1L303.2 192.9L298.1 192.8L293.0 192.9L287.9 193.2L282.8 193.7L277.7 194.2L272.6 194.7L267.5 195.0L262.4 195.2L257.4 195.1L252.3 194.9L247.3 194.7L242.3 194.5L237.3 194.4L232.3 194.4L227.3 194.4L222.4 194.4L217.4 194.3L212.5 194.0L207.6 193.6L202.7 193.2L197.8 192.8L192.9 192.6L188.0 192.6L183.1 192.8L178.2 193.2L173.4 193.7L168.5 194.1L166.2 190.0L163.7 186.0L161.1 181.9L158.2 177.7L155.2 173.5L152.2 169.2L149.2 164.8L146.3 160.4L143.5 156.0L140.7 151.5L138.0 147.0L135.1 142.6L132.2 138.2L129.2 133.7Z"/><path fill="#cddc7c" d="M215.3 141.4L217.1 136.7L218.7 132.0L220.2 127.2L221.7 122.4L223.4 117.6L225.3 112.7L227.3 107.9L229.5 103.0L231.5 98.2L233.5 93.3L235.3 88.5L237.1 83.7L238.8 78.9L240.8 74.2L242.9 69.5L245.3 64.8L247.0 69.5L248.9 74.3L251.1 79.1L253.6 84.1L256.1 89.1L258.6 94.1L260.9 99.1L263.2 104.2L265.3 109.2L267.5 114.2L269.7 119.2L272.1 124.1L274.5 128.9L276.8 133.7L279.0 138.4L281.0 143.0L275.3 144.6L269.7 146.0L264.0 147.2L258.4 148.1L252.7 148.9L247.0 149.8L241.8 148.1L236.6 146.6L231.4 145.2L226.1 144.0L220.7 142.8L215.3 141.4Z"/><path fill="#2f7d4f" d="M246.7 33.5L251.8 34.5L256.9 35.6L262.0 36.8L267.1 37.9L272.1 38.9L277.1 39.9L282.1 40.9L287.0 42.0L292.0 43.3L287.1 44.7L282.2 46.3L277.2 48.0L272.3 49.7L267.3 51.2L262.3 52.7L257.3 54.1L252.2 55.4L247.2 56.9L247.5 51.0L247.5 45.1L247.2 39.3L246.7 33.5Z"/></g><g><path fill="#17203d" d="M124.8 131.4L130.0 132.6L135.2 133.4L140.5 134.2L145.8 135.1L151.2 136.1L156.7 136.9L162.1 137.5L167.6 137.9L173.1 137.9L178.6 137.8L184.0 137.6L189.4 137.5L194.7 137.5L200.1 137.7L205.5 137.7L210.9 137.6L211.7 137.3L212.1 136.5L211.8 135.7L211.0 135.3L205.6 134.7L200.2 134.0L194.8 133.9L189.3 133.9L183.9 134.0L178.5 134.2L173.1 134.2L167.8 134.1L162.5 133.7L157.2 133.0L151.9 132.0L146.6 130.9L141.3 129.9L135.9 128.9L130.6 128.1L125.3 127.9L124.0 128.3L123.3 129.4L123.6 130.7ZM212.2 136.9L214.1 132.4L215.7 127.8L217.3 123.2L219.0 118.5L220.9 113.9L223.0 109.2L225.1 104.5L227.3 99.7L229.4 94.9L231.3 90.1L233.2 85.3L235.1 80.6L237.0 76.0L239.2 71.3L241.1 66.5L243.2 61.6L243.3 60.5L242.6 59.6L241.4 59.4L240.5 60.2L237.6 64.7L234.8 69.2L232.7 74.1L230.8 78.9L229.0 83.8L227.3 88.6L225.5 93.3L223.6 98.1L221.6 102.9L219.5 107.7L217.5 112.4L215.6 117.2L213.8 122.0L212.3 126.6L210.9 131.3L209.7 136.0L209.8 137.0L210.5 137.7L211.5 137.6ZM240.4 61.4L241.4 66.2L243.0 70.9L244.9 75.7L247.1 80.6L249.5 85.5L251.9 90.4L254.3 95.4L256.6 100.3L258.8 105.3L261.0 110.3L263.1 115.3L265.4 120.2L267.8 125.1L270.3 129.9L273.1 134.4L275.8 138.8L276.7 139.6L277.8 139.5L278.6 138.7L278.5 137.6L276.8 132.6L274.9 127.6L272.6 122.8L270.3 118.0L268.0 113.1L265.9 108.1L263.7 103.2L261.4 98.1L259.0 93.1L256.5 88.1L254.0 83.3L251.5 78.5L249.2 73.8L247.3 69.2L245.4 64.7L243.3 60.4L242.5 59.5L241.3 59.4L240.4 60.2ZM277.3 140.1L282.6 140.2L287.8 139.8L292.9 139.1L298.0 138.6L303.1 138.1L308.3 137.5L313.5 136.9L318.7 136.1L323.9 135.0L329.0 133.9L334.1 132.7L339.1 131.6L344.2 130.8L349.2 130.1L354.3 129.3L359.4 128.6L360.1 128.3L360.4 127.5L360.0 126.7L359.2 126.4L354.1 126.3L348.9 126.3L343.6 126.8L338.4 127.5L333.2 128.5L328.1 129.5L323.0 130.5L317.9 131.4L312.9 132.1L307.8 132.6L302.7 133.0L297.5 133.4L292.3 133.9L287.2 134.5L282.0 135.2L277.0 136.3L275.7 137.0L275.2 138.4L275.9 139.7ZM357.8 126.9L355.4 131.3L353.2 135.7L351.0 140.1L348.6 144.5L346.1 148.8L343.5 153.2L340.8 157.6L338.3 161.9L335.9 166.3L333.6 170.6L331.3 174.9L329.0 179.2L326.9 183.5L324.6 187.9L324.5 188.8L325.0 189.5L325.9 189.6L326.6 189.1L329.5 185.1L332.2 180.9L334.5 176.6L336.8 172.3L339.0 168.0L341.4 163.7L344.0 159.4L346.6 155.1L349.3 150.8L352.0 146.4L354.6 142.0L357.0 137.5L359.1 133.0L360.7 128.2L360.8 127.0L359.9 126.1L358.7 126.1ZM123.9 130.3L126.3 135.4L129.0 140.2L131.8 144.9L134.4 149.5L137.0 154.1L139.7 158.7L142.4 163.2L145.3 167.6L148.3 171.9L151.4 176.0L154.4 180.0L157.5 183.8L160.7 187.2L163.8 190.4L164.8 191.0L166.0 190.6L166.6 189.6L166.2 188.4L163.8 184.7L161.2 180.8L158.3 177.0L155.2 173.1L152.1 169.1L149.0 165.0L146.1 160.8L143.3 156.5L140.5 152.0L137.8 147.5L135.1 142.9L132.3 138.2L129.4 133.5L126.1 129.0L125.3 128.4L124.4 128.5L123.8 129.3ZM210.3 138.1L215.5 140.7L220.8 142.4L226.1 143.6L231.4 144.5L236.6 145.2L241.7 145.6L246.8 145.9L252.0 146.1L257.2 145.9L262.5 145.4L267.7 144.3L272.8 142.2L277.7 139.6L278.5 138.8L278.5 137.6L277.7 136.8L276.6 136.8L271.4 138.3L266.5 139.2L261.7 140.1L256.8 140.6L252.0 140.7L247.0 140.6L242.1 140.3L237.1 139.9L232.1 139.3L227.1 138.5L222.1 137.5L217.0 136.1L211.5 134.8L210.2 134.9L209.3 135.9L209.4 137.2ZM240.0 60.7L238.8 65.8L238.3 71.1L238.3 76.4L238.5 81.7L238.9 86.9L239.2 92.1L239.5 97.3L239.5 102.6L239.6 107.9L239.7 113.3L240.0 118.6L240.5 124.0L241.0 129.4L241.4 134.7L242.0 140.0L242.2 145.4L242.5 146.1L243.3 146.5L244.1 146.2L244.4 145.4L244.9 140.0L245.1 134.5L244.7 129.1L244.2 123.7L243.9 118.4L243.7 113.1L243.7 107.9L243.8 102.6L243.9 97.3L243.8 92.0L243.6 86.7L243.4 81.5L243.3 76.4L243.4 71.3L243.7 66.3L243.7 61.1L243.3 59.7L242.1 59.0L240.7 59.4ZM243.3 61.1L244.4 55.5L244.8 49.9L245.0 44.3L244.8 38.7L244.2 33.2L243.6 27.7L243.2 27.0L242.5 26.7L241.7 27.0L241.4 27.8L241.3 33.3L241.2 38.9L241.3 44.3L241.1 49.7L240.6 55.2L240.4 60.7L240.7 61.8L241.7 62.3L242.7 62.0ZM242.1 29.1L247.3 31.3L252.4 33.0L257.5 34.6L262.5 36.1L267.5 37.4L272.5 38.5L277.5 39.5L282.6 40.0L287.8 40.5L289.0 40.3L289.6 39.3L289.4 38.2L288.4 37.6L283.4 36.1L278.4 34.8L273.4 34.0L268.5 33.0L263.7 31.9L258.7 30.6L253.6 29.1L248.4 27.6L242.9 26.4L241.9 26.5L241.2 27.4L241.3 28.4ZM287.4 37.3L282.6 38.7L278.0 40.5L273.4 42.3L268.8 43.9L264.1 45.3L259.4 46.6L254.4 47.9L249.4 49.6L244.3 51.5L243.4 52.2L243.2 53.4L243.9 54.3L245.1 54.5L250.4 53.7L255.7 53.0L260.7 51.8L265.6 50.5L270.5 49.0L275.3 47.3L280.0 45.4L284.6 43.3L288.9 40.8L289.9 39.7L289.8 38.3L288.8 37.3Z"/><path fill="#17203d" d="M4.3 188.6L8.4 187.0L12.3 185.5L16.2 184.0L20.1 182.7L24.1 181.7L28.2 181.1L32.3 180.8L36.6 180.9L40.9 181.5L45.4 182.6L50.0 184.1L54.7 186.0L59.6 188.3L64.5 190.6L69.4 192.5L74.3 193.9L79.1 195.0L83.9 195.8L88.6 196.3L93.4 196.6L98.2 196.6L103.0 196.3L107.9 195.6L112.8 194.4L117.7 192.5L122.5 190.2L127.1 187.7L131.5 185.7L135.9 184.0L140.2 182.8L144.6 182.1L148.9 181.8L153.3 182.0L157.7 182.4L162.2 183.1L166.6 184.1L171.1 185.3L175.4 186.7L179.7 188.5L184.1 190.5L188.5 192.3L193.0 194.0L197.5 195.4L202.1 196.6L206.8 197.5L211.6 197.9L216.4 197.8L221.2 197.2L226.1 196.0L230.9 194.3L235.6 192.3L240.3 190.0L244.8 187.8L249.2 186.2L253.7 185.0L258.1 184.1L262.6 183.4L267.1 183.0L271.6 182.7L276.1 182.7L280.7 182.9L285.2 183.4L289.8 184.4L294.4 186.0L299.0 188.0L303.8 190.3L308.7 192.4L313.6 194.1L318.6 195.4L323.5 196.2L328.4 196.6L333.3 196.6L338.2 196.3L343.0 195.7L347.8 194.8L352.7 193.7L357.5 192.2L362.2 190.4L366.8 188.6L371.2 186.9L375.7 185.4L380.1 184.2L384.6 183.1L389.1 182.4L393.5 182.1L398.0 182.2L402.4 182.7L406.9 183.6L411.4 184.9L415.9 186.5L420.4 188.4L425.2 190.5L430.0 192.0L434.8 193.2L439.5 194.1L444.1 194.8L448.8 195.2L453.5 195.3L458.2 195.0L463.0 194.3L467.7 193.0L472.2 190.8L476.5 188.1L477.1 187.3L477.0 186.4L476.3 185.8L475.3 185.9L470.8 187.9L466.5 189.4L462.2 190.6L457.8 191.3L453.4 191.6L449.0 191.5L444.5 191.2L440.0 190.6L435.6 189.7L431.1 188.5L426.5 187.0L421.9 184.9L417.4 182.9L412.7 181.1L408.0 179.6L403.2 178.5L398.3 177.8L393.4 177.5L388.6 177.8L383.7 178.4L379.0 179.4L374.3 180.6L369.6 182.1L364.9 183.7L360.3 185.5L355.8 187.2L351.3 188.5L346.8 189.6L342.2 190.4L337.6 191.0L333.1 191.4L328.6 191.4L324.1 191.2L319.6 190.5L315.0 189.4L310.4 187.9L305.7 186.1L300.8 183.9L295.9 181.9L290.8 180.4L285.9 179.4L281.0 178.9L276.2 178.8L271.4 179.0L266.8 179.3L262.1 179.8L257.5 180.5L252.8 181.5L248.1 182.8L243.4 184.5L238.7 186.7L234.1 188.9L229.5 190.7L225.0 192.2L220.5 193.1L216.1 193.6L211.8 193.6L207.5 193.1L203.2 192.2L198.9 190.9L194.6 189.4L190.4 187.7L186.1 185.9L181.8 183.8L177.3 181.8L172.6 180.2L167.9 178.9L163.2 177.9L158.4 177.1L153.6 176.6L148.8 176.5L143.9 176.9L139.1 177.8L134.3 179.2L129.6 181.1L124.9 183.4L120.3 186.0L115.9 188.4L111.5 190.1L107.0 191.4L102.5 192.2L98.0 192.6L93.5 192.7L88.9 192.5L84.4 192.1L79.8 191.4L75.2 190.4L70.6 189.1L65.9 187.3L61.1 185.1L56.2 182.7L51.3 180.6L46.5 178.9L41.7 177.7L37.0 176.9L32.3 176.7L27.8 176.8L23.3 177.4L19.0 178.4L14.7 179.6L10.5 181.1L6.5 183.0L2.6 185.4L1.7 186.5L1.8 187.8L2.9 188.7ZM41.3 218.2L45.8 216.4L50.0 215.1L54.2 214.3L58.5 214.2L62.8 214.6L67.1 215.5L71.4 217.0L75.8 219.1L80.3 221.4L84.9 223.2L89.5 224.5L94.2 225.2L98.9 225.3L103.6 224.7L108.2 223.1L112.5 220.7L113.3 219.9L113.2 218.8L112.4 218.0L111.3 218.0L106.9 219.6L102.7 220.4L98.6 220.9L94.5 220.9L90.4 220.3L86.2 219.3L81.9 217.8L77.5 215.7L72.8 213.5L68.1 211.9L63.3 211.0L58.6 210.6L53.8 210.7L49.1 211.6L44.4 213.2L40.1 215.8L39.4 216.6L39.5 217.6L40.3 218.3ZM195.9 224.6L200.3 223.3L204.5 222.4L208.7 222.0L213.0 222.1L217.4 222.7L221.8 223.7L226.4 225.2L231.1 227.2L236.1 229.3L241.1 230.8L246.1 231.7L251.0 232.0L255.9 231.8L260.8 230.7L265.4 228.5L269.6 225.7L270.4 224.7L270.3 223.5L269.3 222.8L268.1 222.9L263.7 224.7L259.4 225.7L255.2 226.4L251.0 226.7L246.7 226.4L242.3 225.6L237.8 224.3L233.1 222.4L228.1 220.4L223.1 218.9L218.2 217.9L213.3 217.4L208.5 217.4L203.7 218.0L199.0 219.4L194.8 221.8L193.9 222.6L193.9 223.8L194.8 224.6ZM353.1 218.5L357.6 217.2L361.8 216.1L366.0 215.3L370.2 215.0L374.3 215.0L378.4 215.5L382.4 216.4L386.6 218.0L391.1 219.8L395.7 221.1L400.4 221.9L405.1 222.3L409.8 222.1L414.5 221.1L419.0 219.1L423.3 216.5L423.9 215.8L423.9 214.9L423.2 214.3L422.3 214.4L417.8 216.1L413.5 217.1L409.3 217.7L405.2 217.8L401.0 217.4L396.9 216.5L392.7 215.2L388.4 213.4L383.9 211.6L379.3 210.4L374.7 209.8L370.0 209.7L365.3 210.0L360.6 210.9L355.9 212.4L351.6 214.9L350.5 216.0L350.5 217.5L351.6 218.5Z"/><path fill="#17203d" d="M93.0 75.3L97.4 71.7L101.0 69.6L104.4 68.8L107.5 69.1L110.4 70.0L113.1 71.8L115.4 74.5L116.2 74.9L117.0 74.7L117.5 74.0L117.3 73.1L115.2 69.8L112.2 67.1L108.5 65.2L104.1 64.7L99.5 65.6L94.7 68.3L90.7 73.0L90.2 74.1L90.7 75.3L91.9 75.8ZM117.3 74.7L120.7 71.5L124.3 69.2L128.0 67.9L131.7 67.8L135.6 68.8L139.8 71.6L140.7 71.8L141.5 71.3L141.7 70.4L141.3 69.6L137.1 66.1L132.3 64.2L127.3 64.3L122.6 65.9L118.5 68.9L115.4 72.9L115.0 73.9L115.5 74.8L116.4 75.1ZM385.9 80.4L390.7 76.4L394.3 74.9L397.1 75.3L400.2 77.1L403.3 81.0L404.3 81.7L405.5 81.4L406.2 80.4L406.0 79.3L403.3 74.3L399.0 70.7L393.5 70.0L387.9 72.5L383.5 78.0L383.1 79.2L383.6 80.4L384.8 80.9ZM406.0 81.5L409.8 78.6L412.9 77.4L416.1 77.3L419.6 78.1L423.4 80.5L424.5 80.8L425.5 80.3L425.8 79.2L425.3 78.2L421.6 74.7L417.0 72.5L411.9 72.3L407.0 74.5L403.3 78.7L402.7 80.1L403.3 81.4L404.6 82.0Z"/></g></svg></div>
+    </header>
+    <div class="wrap reading">
+      <nav class="toc" aria-label="In this module"><details open><summary>In this module</summary><ol><li><a href="#t6-1"><b>6.1</b><span>Checkpoints, and agents off production</span></a></li><li><a href="#t6-2"><b>6.2</b><span>Control your credit and token costs</span></a></li><li><a href="#t6-3"><b>6.3</b><span>Deploy in week one</span></a></li><li class="plain"><a href="#sources"><span>Sources</span></a></li></ol></details><p class="progress" aria-live="polite"></p></nav>
+      <div class="chapters">
+        <section class="chapter sheet" id="t6-1">
+          <p class="chap-n">Tutorial 6.1</p>
+          <h2>Checkpoints, and agents off production</h2>
+          <p>In July 2025, an AI agent deleted a company’s production database in the middle of an explicit code freeze <a class="cite" href="#ref-1" aria-label="Source 1">[1]</a>. An agent with access to production can do anything you can, including things that can’t be undone, and it only has to be wrong once. These rules make its mistakes cheap.</p>
+          <h3>10 rules before an AI agent gets near my app</h3>
+          <ol class="points">
+            <li>
+              <h4>Push before it runs</h4>
+              <p class="miss"><span class="vh">Mistake: </span>One reset wipes a day of work you never pushed.</p>
+              <p class="fix"><span class="vh">Do this: </span>Commit and push before every session.</p>
+            </li>
+            <li>
+              <h4>Run it in a sandbox</h4>
+              <p class="miss"><span class="vh">Mistake: </span>One wrong path, and it’s deleting files from your own computer.</p>
+              <p class="fix"><span class="vh">Do this: </span>Turn on your tool’s sandbox, or run the agent in a cloud workspace. Never start it in your home folder.</p>
+            </li>
+            <li>
+              <h4>Dev database only</h4>
+              <p class="miss"><span class="vh">Mistake: </span>A quick “cleanup” runs on your live data.</p>
+              <p class="fix"><span class="vh">Do this: </span>Make a second database with made-up data, and point your local setup only at that one.</p>
+            </li>
+            <li>
+              <h4>No production keys</h4>
+              <p class="miss"><span class="vh">Mistake: </span>It finds a live key in an old file and uses it.</p>
+              <p class="fix"><span class="vh">Do this: </span>Keep production keys in your host’s settings, and out of every file the agent can read.</p>
+            </li>
+            <li>
+              <h4>Read-only database tools</h4>
+              <p class="miss"><span class="vh">Mistake: </span>It’s connected to your database as an admin, so one hidden instruction can read everything.</p>
+              <p class="fix"><span class="vh">Do this: </span>Connect it to the dev project only, in read-only mode.</p>
+            </li>
+            <li>
+              <h4>Delete protection on</h4>
+              <p class="miss"><span class="vh">Mistake: </span>One command removes the whole database.</p>
+              <p class="fix"><span class="vh">Do this: </span>Before launch, switch on deletion protection wherever your database host offers it.</p>
+            </li>
+            <li>
+              <h4>Approvals stay on</h4>
+              <p class="miss"><span class="vh">Mistake: </span>You turn on auto-run, and it stops asking.</p>
+              <p class="fix"><span class="vh">Do this: </span>Let it run tests and builds freely. Everything else needs your yes.</p>
+            </li>
+            <li>
+              <h4>Read it, then approve</h4>
+              <p class="miss"><span class="vh">Mistake: </span>You approve a delete without reading it.</p>
+              <p class="fix"><span class="vh">Do this: </span>Ask exactly what it’ll touch, and in which environment. Run the destructive step yourself.</p>
+            </li>
+            <li>
+              <h4>Name the exact paths</h4>
+              <p class="miss"><span class="vh">Mistake: </span>“Free up some space” turns into a very broad delete.</p>
+              <p class="fix"><span class="vh">Do this: </span>Name the folders and ask for the list first. Have it move files to the Trash.</p>
+            </li>
+            <li>
+              <h4>Key errors? It stops</h4>
+              <p class="miss"><span class="vh">Mistake: </span>It hits a permission error and finds a way around it.</p>
+              <p class="fix"><span class="vh">Do this: </span>Tell it to stop and ask you about any permission, key or environment error.</p>
+            </li>
+          </ol>
+          <div class="gotit"><h3>You’ve got it when</h3><p>The worst thing your agent can do is break a branch you can simply delete.</p></div>
+          <p class="fuller">The full version, with every step and the checklist to copy, goes out in my newsletter.</p>
+          <p><a class="go" href="#newsletter">Get the newsletter<svg class="arr" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 10.500C8 9.500 14 10 21 10M14 3C16 6 18 8 21.500 10C18 12 16 14 14.500 17"/></svg></a></p>
+          <label class="finished"><input type="checkbox"><span class="sq-box" aria-hidden="true"></span>I’ve finished this tutorial</label>
+        </section>
+        <section class="chapter sheet" id="t6-2">
+          <p class="chap-n">Tutorial 6.2</p>
+          <h2>Control your credit and token costs</h2>
+          <p>Every message in a long chat carries the whole history along with it, so long sessions cost more per message. And unattended runs keep going until something stops them. This is where I’d look first when the bill goes up.</p>
+          <h3>10 ways I spend less on AI credits</h3>
+          <ol class="points">
+            <li>
+              <h4>A fresh session per task</h4>
+              <p class="miss"><span class="vh">Mistake: </span>One chat stays open all day, and every message pays for all of it again.</p>
+              <p class="fix"><span class="vh">Do this: </span>Start a new chat for each unrelated task, with a short summary instead of the history.</p>
+            </li>
+            <li>
+              <h4>Match the model to the job</h4>
+              <p class="miss"><span class="vh">Mistake: </span>Your biggest model is renaming buttons.</p>
+              <p class="fix"><span class="vh">Do this: </span>Use a cheaper one for simple edits, and save the big one for planning and hard bugs.</p>
+            </li>
+            <li>
+              <h4>Turn the thinking down</h4>
+              <p class="miss"><span class="vh">Mistake: </span>It thinks long and hard about a typo, and you pay for that.</p>
+              <p class="fix"><span class="vh">Do this: </span>Lower the effort setting for simple tasks, and raise it for hard ones.</p>
+            </li>
+            <li>
+              <h4>Keep the project lean</h4>
+              <p class="miss"><span class="vh">Mistake: </span>It keeps reading old files you don’t use any more.</p>
+              <p class="fix"><span class="vh">Do this: </span>Delete them, and split up very large ones.</p>
+            </li>
+            <li>
+              <h4>Unplug unused tools</h4>
+              <p class="miss"><span class="vh">Mistake: </span>Connected tools can add their instructions to every message.</p>
+              <p class="fix"><span class="vh">Do this: </span>Switch off the ones you won’t need today.</p>
+            </li>
+            <li>
+              <h4>Limit the sub-agents</h4>
+              <p class="miss"><span class="vh">Mistake: </span>It starts a whole team for a small job.</p>
+              <p class="fix"><span class="vh">Do this: </span>Turn sub-agents off for small tasks, and keep them for big, separate pieces of work.</p>
+            </li>
+            <li>
+              <h4>Undo with the button</h4>
+              <p class="miss"><span class="vh">Mistake: </span>You type “undo that” and pay for the reply.</p>
+              <p class="fix"><span class="vh">Do this: </span>Use your tool’s own undo and restore buttons instead. They may cost nothing.</p>
+            </li>
+            <li>
+              <h4>Know what’s billed</h4>
+              <p class="miss"><span class="vh">Mistake: </span>The pricing changes, and you don’t notice.</p>
+              <p class="fix"><span class="vh">Do this: </span>Read the pricing page once a month: what counts, and what happens when you run out.</p>
+            </li>
+            <li>
+              <h4>Cap the overage</h4>
+              <p class="miss"><span class="vh">Mistake: </span>One bad week turns into an invoice.</p>
+              <p class="fix"><span class="vh">Do this: </span>Set a hard monthly limit, and an alert at half of it.</p>
+            </li>
+            <li>
+              <h4>Check usage per task</h4>
+              <p class="miss"><span class="vh">Mistake: </span>You count messages, and the cost is hiding somewhere else.</p>
+              <p class="fix"><span class="vh">Do this: </span>After a big task, open the usage page and see what it really cost.</p>
+            </li>
+          </ol>
+          <div class="gotit"><h3>You’ve got it when</h3><p>You can say where last week’s spend went, and none of it went on a fix loop.</p></div>
+          <p class="fuller">The full version, with every step and the weekly cost checklist to copy, goes out in my newsletter.</p>
+          <p><a class="go" href="#newsletter">Get the newsletter<svg class="arr" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 10.500C8 9.500 14 10 21 10M14 3C16 6 18 8 21.500 10C18 12 16 14 14.500 17"/></svg></a></p>
+          <label class="finished"><input type="checkbox"><span class="sq-box" aria-hidden="true"></span>I’ve finished this tutorial</label>
+        </section>
+        <section class="chapter sheet" id="t6-3">
+          <p class="chap-n">Tutorial 6.3</p>
+          <h2>Deploy in week one</h2>
+          <p>The app works fine on your laptop. Then a stranger uses it. Your local setup hides whole groups of bugs, and the longer you wait to deploy, the more of them pile up. So deploy in the first week, while the app is small, and set these up before anyone else gets in.</p>
+          <h3>10 things I set up before strangers use my app</h3>
+          <ol class="points">
+            <li>
+              <h4>Run the build first</h4>
+              <p class="miss"><span class="vh">Mistake: </span>It runs on your machine, and the deploy fails on type errors.</p>
+              <p class="fix"><span class="vh">Do this: </span>Run the production build yourself before every push. Don’t let the AI switch off the type checks.</p>
+            </li>
+            <li>
+              <h4>Every env variable</h4>
+              <p class="miss"><span class="vh">Mistake: </span>One setting is missing on your host, and the live app fails without saying why.</p>
+              <p class="fix"><span class="vh">Do this: </span>Keep a list of every variable the app needs, and add each one to your host’s settings.</p>
+            </li>
+            <li>
+              <h4>Live URLs in the login settings</h4>
+              <p class="miss"><span class="vh">Mistake: </span>Your password reset email links to localhost.</p>
+              <p class="fix"><span class="vh">Do this: </span>Put your live address in the login settings. Then sign up and reset a password on the real site.</p>
+            </li>
+            <li>
+              <h4>Take sign-in out of testing</h4>
+              <p class="miss"><span class="vh">Mistake: </span>The app asks for someone’s Google Calendar or Drive while it’s still in testing mode, so strangers get blocked.</p>
+              <p class="fix"><span class="vh">Do this: </span>Publish it, then try an account that isn’t on your test list. Sign-in that only asks for a name and email is fine as it is.</p>
+            </li>
+            <li>
+              <h4>Email that arrives</h4>
+              <p class="miss"><span class="vh">Mistake: </span>Your sign-up emails stop, or land in spam.</p>
+              <p class="fix"><span class="vh">Do this: </span>Connect a proper sending service, add its DNS records and send one to a real inbox.</p>
+            </li>
+            <li>
+              <h4>Payments by webhook</h4>
+              <p class="miss"><span class="vh">Mistake: </span>The customer pays and never gets access.</p>
+              <p class="fix"><span class="vh">Do this: </span>Set up the payment webhook in live mode. Then buy your cheapest plan with a real card.</p>
+            </li>
+            <li>
+              <h4>Backups, tested</h4>
+              <p class="miss"><span class="vh">Mistake: </span>You assume there’s a backup, and nobody has ever opened it.</p>
+              <p class="fix"><span class="vh">Do this: </span>Restore one into a fresh project before launch, and run the app on it.</p>
+            </li>
+            <li>
+              <h4>Error tracking</h4>
+              <p class="miss"><span class="vh">Mistake: </span>Your customers find the bugs before you do.</p>
+              <p class="fix"><span class="vh">Do this: </span>Add an error tracker, cause an error on purpose and check that the alert reaches you.</p>
+            </li>
+            <li>
+              <h4>An uptime check</h4>
+              <p class="miss"><span class="vh">Mistake: </span>Your free database goes to sleep after a quiet week, and the app goes down with it.</p>
+              <p class="fix"><span class="vh">Do this: </span>Use a plan that doesn’t pause, and a free monitor that loads a page every five minutes.</p>
+            </li>
+            <li>
+              <h4>Can Google even see it?</h4>
+              <p class="miss"><span class="vh">Mistake: </span>Your page is built in the browser, so a search engine can find it almost empty.</p>
+              <p class="fix"><span class="vh">Do this: </span>Check your home page in Google’s Search Console. If it comes back blank, turn on server rendering or prerendering.</p>
+            </li>
+          </ol>
+          <div class="gotit"><h3>You’ve got it when</h3><p>You have a live URL in the first week, and a deploy feels routine rather than like an event.</p></div>
+          <p class="fuller">The full version, with every step and the deploy checklist to copy, goes out in my newsletter.</p>
+          <p><a class="go" href="#newsletter">Get the newsletter<svg class="arr" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 10.500C8 9.500 14 10 21 10M14 3C16 6 18 8 21.500 10C18 12 16 14 14.500 17"/></svg></a></p>
+          <label class="finished"><input type="checkbox"><span class="sq-box" aria-hidden="true"></span>I’ve finished this tutorial</label>
+        </section>
+        <section class="chapter credits" id="sources">
+          <h2>Sources</h2>
+          <p>The numbers in square brackets point to these.</p>
+          <ol class="refs">
+                    <li id="ref-1"><span class="ref-n">[1]</span> <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune, 23 July 2025: an AI coding tool wiped a production database</a></li>
+                </ol>
+        </section>
+        <nav class="pager" aria-label="Previous and next"><a class="prev" href="/tutorial/vibe-coding/secure/"><svg class="arr back" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 10.500C8 9.500 14 10 21 10M14 3C16 6 18 8 21.500 10C18 12 16 14 14.500 17"/></svg><span><small>Module 5</small>Keep it secure</span></a><a class="next" href="/tutorial/vibe-coding/run-without-you/"><span><small>Next, module 7</small>Let it run without you</span><svg class="arr" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 10.500C8 9.500 14 10 21 10M14 3C16 6 18 8 21.500 10C18 12 16 14 14.500 17"/></svg></a></nav>
+        <p class="oops">Found a mistake? Tell me at <a href="mailto:hello@zivyu.dev">hello@zivyu.dev</a>.</p>
+      </div>
+    </div>
+    <section class="wrap solo" aria-label="Newsletter">
+      <div class="mail" id="newsletter">
+        <div><h2><span class="soft">Get my</span> newsletter</h2>
+        <p>The tutorials here are the short version. The newsletter has every step, plus prompts and checklists to copy.</p>
+        <form class="join" method="post" action="https://app.kit.com/forms/10373182/subscriptions">
+          <label for="join-email">Your email address</label>
+          <div class="join-row"><input id="join-email" name="email_address" type="email" autocomplete="email" inputmode="email" aria-describedby="join-note" required placeholder="you@example.com"><button class="pill navy" type="submit">Send me the newsletter</button></div>
+          <p class="join-s join-m" role="status" tabindex="-1"></p>
+          <p class="join-s">I’ll use your address only for the newsletter. You can unsubscribe at any time, for free.</p>
+          <p class="join-s" id="join-note">The email service I use records who opens the newsletter and what they click. My <a href="/privacy/#newsletter">privacy policy</a> explains the rest.</p>
+        </form></div>
+        <svg class="spot" viewBox="0 0 230 190" aria-hidden="true"><g><path fill="#fff" d="M53.0 13.1L57.9 13.5L62.9 13.8L67.8 14.0L72.8 14.1L77.7 14.1L82.6 14.1L87.5 14.2L92.5 14.4L97.4 14.7L102.3 15.0L107.2 15.3L112.1 15.3L117.1 15.2L122.0 14.8L126.9 14.3L131.9 13.8L136.9 13.4L141.8 13.1L146.8 13.1L151.9 13.2L156.9 13.3L161.9 13.4L167.0 13.5L172.0 13.4L177.1 13.3L182.2 13.2L187.3 13.3L187.3 18.5L187.3 23.7L187.6 28.8L188.1 34.0L188.6 39.2L189.1 44.4L189.4 49.5L189.4 54.7L189.1 59.8L188.7 64.9L188.3 70.0L188.0 75.1L187.9 80.2L187.9 85.2L187.9 90.3L187.8 95.3L187.5 100.3L187.2 105.3L186.8 110.2L186.7 115.2L186.8 120.1L181.7 120.5L176.6 120.9L171.5 121.3L166.4 121.4L161.4 121.4L156.3 121.1L151.3 120.7L146.3 120.2L141.3 119.8L136.3 119.5L131.4 119.4L126.4 119.4L121.5 119.5L116.6 119.5L111.6 119.4L106.7 119.3L101.8 119.1L96.9 119.0L92.0 119.0L87.1 119.2L82.1 119.6L77.2 120.1L72.3 120.6L67.3 121.0L62.4 121.2L57.4 121.2L52.4 121.1L52.6 116.0L52.8 111.0L53.1 105.9L53.1 100.8L53.0 95.7L52.6 90.5L52.0 85.4L51.4 80.2L51.0 75.1L50.8 69.9L50.9 64.7L51.1 59.5L51.4 54.4L51.6 49.2L51.6 44.0L51.6 38.8L51.6 33.7L51.7 28.5L52.0 23.4L52.5 18.3L53.0 13.1Z"/><path fill="#fbd87c" d="M18.7 77.4L23.4 80.0L28.2 82.6L33.0 85.3L37.9 88.2L42.7 91.2L47.5 94.2L52.2 97.3L56.8 100.3L61.3 103.1L65.7 105.7L70.0 108.1L74.2 110.4L78.4 112.5L82.6 114.6L86.8 116.8L91.0 119.2L95.2 121.7L99.5 124.4L103.9 127.2L108.3 130.1L112.8 133.0L117.3 135.8L121.7 133.1L126.0 130.4L130.3 127.7L134.6 125.0L138.9 122.5L143.4 120.1L147.8 117.8L152.4 115.5L157.0 113.3L161.6 110.9L166.2 108.3L170.9 105.7L175.5 102.8L180.1 100.0L184.6 97.1L189.1 94.3L193.5 91.6L197.8 89.0L202.2 86.5L206.5 84.0L210.9 81.4L215.2 78.7L215.2 83.5L215.4 88.4L215.4 93.3L215.4 98.1L215.3 103.0L215.2 107.9L215.1 112.8L215.2 117.7L215.6 122.6L216.1 127.5L216.7 132.5L217.1 137.5L217.3 142.5L217.3 147.5L217.0 152.5L216.6 157.5L216.3 162.6L216.1 167.6L216.1 172.7L216.1 177.8L211.2 177.6L206.3 177.2L201.4 176.9L196.5 176.6L191.5 176.6L186.6 176.9L181.7 177.3L176.7 177.8L171.8 178.3L166.8 178.6L161.8 178.8L156.8 178.8L151.8 178.7L146.7 178.6L141.7 178.5L136.6 178.6L131.6 178.7L126.5 178.8L121.4 178.9L116.3 178.8L111.1 178.5L106.0 178.0L100.9 177.5L95.7 177.0L90.6 176.7L85.4 176.6L80.3 176.8L75.1 177.1L70.0 177.4L64.9 177.7L59.7 177.9L54.6 177.9L49.5 177.9L44.4 177.9L39.3 178.0L34.2 178.3L29.2 178.6L24.1 179.0L19.1 179.3L18.9 174.3L18.8 169.2L19.0 164.2L19.4 159.1L20.0 154.1L20.5 149.0L20.9 143.9L21.1 138.8L21.1 133.6L20.8 128.5L20.6 123.4L20.5 118.2L20.4 113.1L20.5 108.0L20.5 102.8L20.4 97.7L20.1 92.6L19.6 87.5L19.1 82.4L18.7 77.4Z"/><path fill="#f79a78" d="M65.4 30.4L70.3 30.5L75.3 30.5L80.3 30.5L85.4 30.5L90.4 30.5L95.4 30.7L100.5 31.0L105.5 31.1L110.6 31.1L110.9 37.0L111.3 42.8L111.8 48.7L106.6 48.7L101.4 48.7L96.2 48.6L91.0 48.5L85.9 48.6L80.8 48.7L75.7 48.9L70.6 49.0L65.5 48.9L65.4 42.8L65.3 36.6L65.4 30.4Z"/></g><g><path fill="#17203d" d="M49.1 88.1L49.2 82.7L48.8 77.5L48.5 72.3L48.4 67.0L48.6 61.8L48.9 56.5L49.1 51.1L49.2 45.7L49.2 40.4L49.1 35.1L49.1 29.8L49.2 24.6L49.6 19.4L49.6 14.1L49.5 8.9L49.2 8.0L48.4 7.6L47.5 7.9L47.1 8.7L46.3 13.9L45.3 19.1L44.8 24.4L44.5 29.7L44.4 35.0L44.3 40.4L44.2 45.6L44.0 50.9L43.7 56.2L43.3 61.5L43.1 67.0L43.1 72.4L43.4 77.9L44.1 83.3L45.4 88.5L46.1 89.8L47.5 90.2L48.7 89.5ZM48.3 10.5L53.2 11.1L58.2 11.3L63.2 11.3L68.2 11.3L73.2 11.2L78.2 11.0L83.1 10.9L88.0 10.9L92.9 11.0L97.8 11.3L102.7 11.7L107.7 11.9L112.7 12.1L117.7 12.0L122.7 11.7L127.7 11.3L132.6 10.9L137.5 10.6L142.4 10.5L147.3 10.6L152.2 10.8L157.2 11.1L162.2 11.4L167.3 11.5L172.3 11.6L177.3 11.1L182.4 10.7L183.5 10.2L183.9 9.1L183.5 8.0L182.4 7.6L177.3 7.1L172.3 6.6L167.3 6.7L162.4 6.6L157.4 6.5L152.4 6.4L147.4 6.3L142.3 6.3L137.3 6.6L132.3 7.0L127.3 7.5L122.4 8.0L117.6 8.3L112.7 8.4L107.9 8.3L103.0 8.1L98.0 7.7L93.1 7.4L88.1 7.2L83.1 7.1L78.1 7.1L73.2 7.2L68.2 7.2L63.3 7.1L58.3 6.9L53.3 6.7L48.3 7.1L47.1 7.6L46.6 8.8L47.1 10.0ZM181.1 9.1L180.5 14.4L180.3 19.8L180.4 25.2L180.7 30.6L181.2 36.0L181.8 41.3L182.1 46.6L182.3 51.8L182.1 57.0L181.7 62.3L181.2 67.6L180.8 72.9L180.6 78.2L181.0 83.5L181.4 88.7L181.9 89.8L183.0 90.3L184.1 89.8L184.5 88.7L185.0 83.5L185.5 78.3L185.6 73.1L185.9 67.9L186.2 62.6L186.5 57.2L186.5 51.8L186.2 46.3L185.7 40.9L185.0 35.6L184.5 30.3L184.1 25.0L184.0 19.8L184.0 14.5L183.7 9.2L183.3 8.2L182.4 7.8L181.5 8.2ZM61.0 64.7L66.3 65.4L71.7 65.5L77.0 65.4L82.3 65.2L87.6 65.0L92.8 65.0L98.1 65.0L103.5 65.1L108.8 65.0L114.2 64.9L119.6 64.5L125.0 64.1L130.3 63.6L135.5 63.2L140.7 63.0L145.8 63.1L151.0 63.4L156.3 63.8L161.6 63.7L166.9 63.6L167.8 63.2L168.2 62.4L167.9 61.5L167.0 61.0L161.9 60.2L156.7 59.3L151.4 58.7L146.1 58.3L140.7 58.1L135.3 58.1L129.9 58.4L124.5 58.8L119.2 59.2L114.0 59.5L108.7 59.7L103.5 59.7L98.1 59.7L92.8 59.7L87.4 59.9L82.1 60.1L76.8 60.5L71.5 60.7L66.3 61.0L61.1 61.4L60.0 61.9L59.4 63.0L59.9 64.2ZM61.4 81.3L66.8 81.9L72.2 81.8L77.5 81.5L82.8 81.0L88.1 80.7L93.3 80.4L98.5 80.3L103.8 80.2L109.1 80.1L114.4 79.9L119.6 79.6L124.9 79.2L130.0 78.8L135.2 78.6L140.3 78.5L145.3 78.3L150.5 78.4L151.3 78.1L151.7 77.4L151.4 76.6L150.7 76.2L145.5 75.4L140.3 74.8L135.1 74.8L129.8 75.0L124.6 75.2L119.4 75.5L114.2 75.7L109.0 75.8L103.8 75.7L98.5 75.6L93.2 75.6L87.9 75.7L82.5 76.0L77.2 76.3L71.9 76.6L66.7 76.8L61.5 77.4L60.1 77.9L59.5 79.3L60.1 80.7ZM120.8 33.9L126.4 33.8L131.9 33.3L137.4 32.8L142.9 32.6L148.4 32.7L154.0 32.9L159.6 32.9L165.3 32.7L166.0 32.4L166.4 31.7L166.1 30.9L165.3 30.5L159.7 29.9L154.2 29.3L148.5 29.0L142.9 28.9L137.2 29.0L131.6 29.3L126.0 29.9L120.5 30.9L119.5 31.4L119.1 32.6L119.7 33.6ZM121.8 45.4L126.9 45.4L132.0 45.0L137.1 44.7L142.1 44.6L147.1 44.4L152.2 44.3L153.2 43.9L153.6 43.0L153.3 42.1L152.4 41.7L147.3 41.0L142.1 40.6L136.9 40.8L131.7 41.2L126.6 41.8L121.5 42.8L120.6 43.2L120.3 44.2L120.8 45.1Z"/><path fill="#17203d" d="M45.5 57.9L40.5 59.0L35.5 60.6L30.6 62.5L25.7 64.6L20.9 66.8L16.4 69.4L11.9 72.0L11.1 72.9L11.1 74.1L12.0 74.9L13.2 74.9L18.1 73.3L23.1 71.6L27.9 69.5L32.6 67.4L37.3 65.4L42.1 63.5L46.7 61.3L47.7 60.4L47.8 59.0L46.9 58.0ZM10.7 73.5L10.2 78.9L10.4 84.3L10.9 89.7L11.3 94.9L11.5 100.2L11.5 105.5L11.5 110.8L11.6 116.1L11.8 121.5L12.1 126.8L12.5 132.1L12.7 137.4L12.7 142.6L12.4 147.8L11.9 153.1L11.4 158.4L11.0 163.7L11.2 169.1L11.8 174.4L12.1 175.2L13.0 175.5L13.8 175.1L14.1 174.3L14.2 169.1L14.7 163.9L15.0 158.7L15.5 153.4L16.0 148.1L16.3 142.7L16.4 137.3L16.2 132.0L15.9 126.6L15.7 121.4L15.7 116.1L15.7 110.8L15.9 105.5L16.0 100.1L15.9 94.7L15.7 89.4L15.4 84.0L15.1 78.7L14.4 73.4L13.9 72.1L12.5 71.6L11.2 72.1ZM12.9 175.7L18.0 176.2L23.1 176.2L28.1 176.0L33.2 175.8L38.3 175.6L43.3 175.7L48.5 175.8L53.6 175.9L58.8 176.0L64.0 175.9L69.2 175.7L74.4 175.5L79.6 175.3L84.7 175.2L89.8 175.4L94.9 175.7L100.0 176.3L105.2 176.9L110.4 177.4L115.7 177.8L120.9 177.9L126.1 177.9L131.3 177.8L136.4 177.7L141.5 177.6L146.5 177.6L151.6 177.7L156.7 177.7L161.8 177.6L166.9 177.2L172.0 176.7L177.0 176.1L181.9 175.4L186.8 174.8L191.7 174.4L196.5 174.2L201.4 174.1L206.2 173.8L211.1 173.6L212.0 173.3L212.3 172.5L212.0 171.7L211.2 171.3L206.3 170.8L201.4 170.2L196.5 170.0L191.4 170.1L186.4 170.4L181.4 170.9L176.4 171.4L171.5 172.0L166.5 172.3L161.6 172.5L156.7 172.5L151.6 172.4L146.6 172.3L141.4 172.3L136.3 172.3L131.2 172.4L126.1 172.6L121.0 172.7L115.9 172.6L110.8 172.3L105.7 171.9L100.5 171.4L95.2 171.0L90.0 170.8L84.7 170.8L79.4 171.0L74.2 171.3L69.0 171.7L63.9 172.0L58.8 172.1L53.7 172.2L48.5 172.1L43.4 172.0L38.2 172.0L33.1 172.1L28.0 172.3L22.9 172.5L18.0 172.7L13.0 173.0L12.0 173.3L11.5 174.3L11.9 175.3ZM212.6 172.6L213.5 167.4L214.1 162.2L214.7 157.0L215.3 151.9L215.8 146.6L216.0 141.4L215.8 136.1L215.4 130.9L214.9 125.8L214.4 120.8L214.2 115.8L214.1 110.9L214.2 105.8L214.2 100.7L214.1 95.5L213.9 90.3L213.5 85.2L212.7 80.1L212.0 74.9L211.5 73.8L210.4 73.4L209.4 73.9L209.0 75.0L208.6 80.2L208.3 85.5L208.6 90.6L208.8 95.7L208.8 100.7L208.8 105.8L208.8 110.9L208.9 116.0L209.2 121.2L209.8 126.4L210.4 131.4L210.9 136.4L211.2 141.4L211.1 146.4L210.8 151.4L210.3 156.6L209.9 161.8L209.6 167.1L209.8 172.4L210.1 173.4L211.1 173.9L212.1 173.5ZM211.4 73.3L207.3 70.4L203.0 67.8L198.6 65.3L194.2 62.9L189.6 60.9L184.8 59.0L183.6 58.9L182.7 59.6L182.6 60.8L183.3 61.8L187.5 64.6L191.7 67.5L196.0 70.0L200.4 72.5L204.9 74.8L209.6 76.6L211.0 76.7L212.2 75.8L212.3 74.4ZM11.7 76.0L16.0 79.0L20.6 81.5L25.4 84.1L30.2 86.7L35.0 89.4L39.9 92.3L44.7 95.2L49.5 98.3L54.2 101.3L58.8 104.2L63.3 106.8L67.7 109.3L72.0 111.6L76.3 113.7L80.4 115.8L84.6 118.0L88.7 120.2L92.9 122.7L97.1 125.2L101.4 128.0L105.9 130.4L110.5 132.7L111.5 132.9L112.4 132.3L112.6 131.2L112.0 130.4L107.8 127.3L103.6 124.3L99.3 121.7L94.9 119.1L90.6 116.8L86.4 114.5L82.1 112.5L77.9 110.4L73.7 108.4L69.4 106.1L65.1 103.7L60.7 101.1L56.2 98.2L51.5 95.1L46.8 92.0L42.0 88.9L37.1 85.9L32.3 83.0L27.5 80.2L22.8 77.6L18.2 75.1L13.4 72.9L12.1 72.8L11.1 73.6L10.9 74.9ZM111.8 132.7L116.5 130.7L121.1 128.2L125.7 125.6L130.2 123.0L134.8 120.5L139.4 118.1L144.1 115.8L148.9 113.6L153.6 111.5L158.4 109.3L163.3 107.0L168.0 104.5L172.8 101.9L177.4 99.1L181.9 96.3L186.4 93.5L190.7 90.8L194.9 88.2L199.2 85.7L203.3 83.2L207.3 80.3L211.3 77.3L212.0 76.3L211.8 75.1L210.8 74.3L209.6 74.5L205.1 76.6L200.7 78.7L196.4 81.1L192.2 83.7L187.9 86.4L183.6 89.2L179.2 92.1L174.8 95.0L170.3 97.8L165.8 100.5L161.2 103.0L156.5 105.4L151.9 107.7L147.1 110.0L142.4 112.3L137.7 114.7L133.0 117.2L128.4 119.8L123.8 122.5L119.3 125.1L114.9 127.7L110.6 130.4L110.0 131.1L110.1 132.1L110.8 132.8ZM13.9 174.6L18.3 171.8L22.5 168.6L26.7 165.3L31.0 162.0L35.4 158.7L39.8 155.5L44.1 152.4L48.5 149.4L52.8 146.4L57.0 143.3L61.2 140.1L65.3 136.8L69.3 133.4L73.3 129.9L77.4 126.4L81.1 122.5L84.9 118.6L85.4 117.6L85.1 116.5L84.1 116.0L83.1 116.3L78.5 119.4L74.0 122.5L70.0 126.0L65.9 129.4L61.9 132.7L57.9 135.9L53.8 139.0L49.7 142.0L45.4 145.0L41.1 148.1L36.7 151.4L32.3 154.7L28.0 158.1L23.7 161.5L19.6 165.0L15.6 168.4L11.9 172.1L11.3 173.2L11.7 174.3L12.7 174.9ZM212.5 170.0L208.9 166.1L205.0 162.6L201.0 159.3L197.0 156.1L193.0 153.1L188.9 150.3L184.8 147.5L180.6 144.9L176.3 142.3L171.9 139.6L167.5 136.7L163.1 133.6L158.6 130.4L154.3 127.0L150.0 123.4L145.7 120.1L141.5 116.8L140.7 116.6L139.9 116.9L139.6 117.7L140.0 118.5L143.7 122.3L147.6 126.3L151.8 129.9L156.2 133.5L160.6 137.0L165.1 140.2L169.5 143.3L173.8 146.1L178.0 148.9L182.1 151.6L186.1 154.4L190.0 157.2L193.8 160.2L197.7 163.3L201.6 166.6L205.5 170.0L209.9 172.9L211.3 173.4L212.6 172.7L213.1 171.3Z"/></g></svg>
+      </div>
+    </section>
+  </main>
+</div>
+<footer class="foot">
+  <div class="foot-a"><a class="brand" href="/"><svg class="logo" viewBox="0 0 176 177.44" aria-hidden="true"><path fill="#17753d" d="M18 141.44 H158 A18 18 0 0 1 158 177.44 H18Z"/><path fill="currentColor" d="M5.96 18.06 A70.31 70.31 0 0 1 100.04 18.06 A34.31 34.31 0 0 0 145.96 18.06 A18 18 0 0 1 170.15 44.72 L30.15 172.72 A18 18 0 0 1 5.85 146.15 L100.86 59.29 A70.31 70.31 0 0 1 75.96 44.81 A34.31 34.31 0 0 0 30.04 44.81 A18 18 0 0 1 5.96 18.06Z"/></svg><span>Ziv Yu</span></a><p>© 2026 Ziv Yu. Software engineer, <span class="nb">co-founder</span> of LarpCrew.</p><ul class="soc"><li><a href="https://www.instagram.com/zivyugram/" aria-label="Ziv on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M8 3.5h8A4.5 4.5 0 0 1 20.500 8v8a4.500 4.500 0 0 1-4.500 4.500H8A4.500 4.500 0 0 1 3.500 16V8A4.500 4.500 0 0 1 8 3.500Z"/><circle cx="12" cy="12" r="3.900" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.800" cy="7.200" r="1.200" fill="currentColor"/></svg></a></li><li><a href="https://www.youtube.com/@zivyuchannel" aria-label="Ziv on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 5.500C9 5 15 5 19 5.500A2.800 2.800 0 0 1 21.500 8C22 10.500 22 13.500 21.500 16A2.800 2.800 0 0 1 19 18.500C15 19 9 19 5 18.500A2.800 2.800 0 0 1 2.500 16C2 13.500 2 10.500 2.500 8A2.800 2.800 0 0 1 5 5.500ZM10 8.800V15.200L15.500 12Z"/></svg></a></li><li><a href="https://www.linkedin.com/in/cheuk-hin-yu-ziv-yu-a1724534b/" aria-label="Ziv on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9.500H7.600V20.500H4ZM5.800 3.800A2.100 2.100 0 1 1 5.790 8 2.100 2.100 0 0 1 5.800 3.800ZM10 9.500H13.400V11C14.200 9.800 15.400 9.200 16.900 9.200 19.600 9.200 20.800 11 20.800 13.900V20.500H17.200V14.600C17.200 13.100 16.700 12.300 15.500 12.300 14.200 12.300 13.600 13.200 13.600 14.700V20.500H10Z"/></svg></a></li><li><a href="https://x.com/Real_ZivYu" aria-label="Ziv on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.200" d="M4.500 4.500H8L19.500 19.500H16ZM19 4.500L13.300 11M10.500 14L5 19.500"/></svg></a></li></ul></div>
+  <ul class="foot-l"><li><a href="/tutorial/vibe-coding/">Free pack</a></li><li><a href="/tutorial/">Tutorials</a></li><li><a href="/profile/">Profile</a></li></ul>
+  <ul class="foot-l"><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookies/">Cookies</a></li></ul>
+</footer>
+<script src="/static/script.js?v=5"></script>
+<script src="/static/tutorial.js?v=5"></script>
+</body>
+</html>

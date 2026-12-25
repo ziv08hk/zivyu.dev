@@ -1,123 +1,135 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy policy | Ziv Yu</title>
-<meta name="description" content="What personal information I collect, why, and your rights.">
-<meta property="og:title" content="Privacy policy | Ziv Yu">
-<meta property="og:description" content="What personal information I collect, why, and your rights.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Ziv Yu">
-<meta property="og:url" content="https://zivyu.dev/privacy/">
-<meta name="twitter:card" content="summary">
-<link rel="canonical" href="https://zivyu.dev/privacy/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/static/fonts/young-serif/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/static/fonts/figtree/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/static/style.css?v=5">
-<link rel="stylesheet" href="/static/pages.css?v=5">
-<script>document.documentElement.classList.add("js");</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy policy | Ziv Yu</title>
+    <meta name="description" content="What personal information I collect when you visit this site or email me, and what you can ask me to do with it.">
+    <meta property="og:title" content="Privacy policy | Ziv Yu">
+    <meta property="og:description" content="What personal information I collect when you visit this site or email me, and what you can ask me to do with it.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ziv Yu">
+    <meta property="og:url" content="https://zivyu.dev/privacy/">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="https://zivyu.dev/privacy/">
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script>
+        /* Light mode, if this visitor chose it last time. Runs before anything is drawn. */
+        try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+    </script>
+    <link rel="preload" href="/static/fonts/ibm-plex/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/static/fonts/ibm-plex/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/static/style.css?v=6">
 </head>
 <body>
-<a class="skip" href="#main">Skip to the page</a>
-<div class="book" id="top">
-  <header class="head">
-    <a class="brand" href="/"><svg class="logo" viewBox="0 0 176 177.44" aria-hidden="true"><path fill="#17753d" d="M18 141.44 H158 A18 18 0 0 1 158 177.44 H18Z"/><path fill="currentColor" d="M5.96 18.06 A70.31 70.31 0 0 1 100.04 18.06 A34.31 34.31 0 0 0 145.96 18.06 A18 18 0 0 1 170.15 44.72 L30.15 172.72 A18 18 0 0 1 5.85 146.15 L100.86 59.29 A70.31 70.31 0 0 1 75.96 44.81 A34.31 34.31 0 0 0 30.04 44.81 A18 18 0 0 1 5.96 18.06Z"/></svg><span>Ziv Yu</span></a>
-    <ul class="links"><li><a href="/">Home</a></li><li><a href="/tutorial/">Tutorials</a></li><li><a href="/profile/">Profile</a></li><li><a href="/contact/">Contact</a></li></ul>
-    <a class="pill lime" href="/tutorial/vibe-coding/">Start the free pack</a>
-  </header>
-  <nav class="tabs site" aria-label="Pages"><ul><li><a href="/"><span class="long">Home</span><span class="short">Home</span></a></li><li><a href="/tutorial/"><span class="long">Tutorials</span><span class="short">Learn</span></a></li><li><a href="/profile/"><span class="long">Profile</span><span class="short">Me</span></a></li><li><a href="/contact/"><span class="long">Contact</span><span class="short">Hello</span></a></li></ul></nav>
-  <main id="main">
-    <nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Privacy policy</li></ol></nav>
-    <header class="wrap page-top"><h1><span class="soft">Privacy</span> policy</h1><p class="lead">This policy explains what personal information I collect when you visit this site, email me or sign up for my newsletter, and what you can ask me to do with it. It applies to every visitor, wherever you live. If your local law gives you more protection than this policy, you get that protection.</p><p class="meta">Version 4. Effective 23 December 2026. Last updated 23 December 2026.</p></header>
-    <div class="wrap"><div class="sheet policy"><section class="part" aria-labelledby="short-h">
+    <a class="skip" href="#main">Skip to the page</a>
+
+    <header class="site-header">
+        <a class="brand" href="/"><svg class="logo" viewBox="0 0 176 177.44" aria-hidden="true"><path class="logo-line" d="M18 141.44 H158 A18 18 0 0 1 158 177.44 H18Z"/><path fill="currentColor" d="M5.96 18.06 A70.31 70.31 0 0 1 100.04 18.06 A34.31 34.31 0 0 0 145.96 18.06 A18 18 0 0 1 170.15 44.72 L30.15 172.72 A18 18 0 0 1 5.85 146.15 L100.86 59.29 A70.31 70.31 0 0 1 75.96 44.81 A34.31 34.31 0 0 0 30.04 44.81 A18 18 0 0 1 5.96 18.06Z"/></svg><span>Ziv Yu</span></a>
+        <nav aria-label="Sections">
+            <ul class="menu">
+                <li><a href="/#projects">Projects</a></li>
+                <li><a href="/#skills">Skills</a></li>
+                <li><a href="/#education">Education</a></li>
+                <li><a href="/#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Light mode" hidden><span class="knob"></span><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+    </header>
+
+    <main id="main" class="policy">
+
+        <h1>Privacy policy</h1>
+        <p class="lead">This policy explains what personal information I collect when you visit this site, email me or get my newsletter, and what you can ask me to do with it. It applies to every visitor, wherever you live. If your local law gives you more protection than this policy, you get that protection.</p>
+        <p class="small">Version 5. Effective 25 December 2026. Last updated 25 December 2026.</p>
+
+        <section class="part" aria-labelledby="short-h">
             <h2 id="short-h">The short version</h2>
-            <div>
-                <ul>
-                    <li>I don’t sell or share your information, and there are no ads, analytics or trackers on this site.</li>
-                    <li>Nothing on this site makes automated decisions about you, builds a profile of you or tailors ads to you.</li>
-                    <li>Cloudflare hosts the site. It sees your IP address, as any host does, and may set short-lived security cookies to block attacks.</li>
-                    <li>The site sets no cookies. It saves your tutorial progress in your browser, only when you ask it to.</li>
-                    <li>If you email me, I use your message only to reply. That doesn’t sign you up for my newsletter.</li>
-                    <li>If you sign up for my newsletter, the email service I use stores your address and sends you each issue. The service records whether you open an issue, what you click and roughly where you are. You can unsubscribe at any time, for free.</li>
-                    <li>You can ask me to see, correct or delete your information at any time, for free.</li>
-                </ul>
-            </div>
-        </section><section class="part" aria-labelledby="who-h">
-            <h2 id="who-h">Who is responsible</h2>
-            <div>
-                <p>I am: Ziv Yu, reachable at <a href="mailto:hello@zivyu.dev">hello@zivyu.dev</a>. I handle every privacy question myself, so wherever a law asks for a privacy officer, data protection officer, person in charge or grievance officer, contact me at that address.</p>
-            </div>
-        </section><section class="part" aria-labelledby="collect-h">
-            <h2 id="collect-h">What I collect and why</h2>
-            <div>
-                <h3>Visiting the site</h3>
-                <p>Cloudflare delivers these pages. With each visit it receives your IP address, the page you asked for, the time, the page that sent you here, and your browser and device type. It uses this to deliver the site and protect it from attacks and bots. In my Cloudflare account I see only totals, plus details of requests it blocked as threats. Cloudflare Web Analytics is turned off.</p>
-                <p>How Cloudflare handles this data, how long it keeps it and where it stores it are set out in Cloudflare’s <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a> and its <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">data processing addendum</a> with me.</p>
-                <p class="muted small">Legal basis: legitimate interests (GDPR Article 6(1)(f)), because a site can’t be delivered or kept safe without it.</p>
-
-                <h3>Your browser</h3>
-                <p>If you tick a tutorial chapter as finished, your browser remembers it so it’s still there next time. That stays on your device and I can’t see it. Every item is listed in the <a href="/cookies/">cookie policy</a>.</p>
-                <p class="muted small">Legal basis: it’s saved only because you asked for it, which the ePrivacy rules treat as strictly necessary. Kept until you untick the chapters or clear this site’s data in your browser.</p>
-
-                <h3>Emailing me</h3>
-                <p>If you email me, I get your address, your name if you give it, and whatever you send. I use it only to reply and to keep a record of our conversation. Email sent to my address goes to my iCloud Mail inbox, run by Apple. Please don’t send sensitive details such as health, money or ID documents. You never have to give me any information. If you’d rather not, that’s fine; I just won’t be able to reply.</p>
-                <p class="muted small">Legal basis: legitimate interests in answering messages, or steps you ask me to take before we work together (GDPR Article 6(1)(b)). Kept for 1 year after our last message, then deleted.</p>
-            </div>
-        </section><section class="part" id="newsletter" aria-labelledby="news-h">
-            <h2 id="news-h">Getting my newsletter</h2>
-            <div>
-                <p>If you sign up, I collect your email address, when and through which form you signed up, and that you confirmed. I use them to send you my newsletter and to show that you agreed. It’s about building software with AI: tutorials, short notes from me and links to things worth reading. Your address is all you need to give.</p>
-                <p>You’ll get it only after you click the button in the confirmation email. Signing up is your choice, and everything on this site stays open to you without it.</p>
-                <p>I send it with Kit, an email service. The sign-up form is part of this site and loads nothing from Kit, so your browser contacts it only when you press the button. Kit then gets your address and your IP address, and estimates your city and country. The button in the confirmation email opens a page on Kit’s website, and signing up sometimes does too.</p>
-                <p>I won’t use your address to advertise anything, mine or anyone else’s, unless I ask you first and you say yes. The one exception is a small “Built with Kit” link, which Kit adds to emails sent on its free plan. It’s in the confirmation email and in each issue, it promotes Kit’s own service, and I can’t remove it on that plan. I use Kit as a customer, and I’m not affiliated with it in any other way. Kit doesn’t sponsor the newsletter or pay me.</p>
-                <p>The newsletter records something this site doesn’t. Each issue has a tiny invisible image in it, and its links pass through Kit, so Kit and I can see whether you opened it, what you clicked and roughly where you were. I use this only to see which topics help and to stop writing to people who no longer read it. If you turn off remote images in your email app, an issue counts as opened only when you click something in it. Once you unsubscribe, there are no new issues to record.</p>
-                <p>You can unsubscribe at any time, for free and without giving a reason, with the link at the bottom of every issue or by writing to <a href="mailto:hello@zivyu.dev">hello@zivyu.dev</a>. If you reply to an issue, I treat your reply like any other email to me.</p>
-                <p class="muted small">Legal basis: your consent (GDPR Article 6(1)(a)), both for the newsletter and for what it records. You can withdraw it at any time, and that doesn’t affect what was sent before. Kept while you’re subscribed. If you never confirm, I delete your details within 3 months. After you unsubscribe, your address stays in Kit, marked as unsubscribed, so that I don’t email you again and can show that you had agreed (legitimate interests, GDPR Article 6(1)(f)). I keep it for 3 years after you unsubscribe, then delete it with everything kept beside it, or sooner if you ask and no law says I must keep it.</p>
-            </div>
-        </section><section class="part" aria-labelledby="share-h">
-            <h2 id="share-h">Who else handles it</h2>
-            <div>
-                <p>Only Cloudflare, Inc. (United States), which hosts the site, Kit Inc. (United States), which sends my newsletter, and Apple, which runs my iCloud Mail inbox. Cloudflare and Kit act on my instructions under written terms. Kit’s terms are in its <a href="https://kit.com/dpa">data processing addendum</a>, and its <a href="https://kit.com/privacy">privacy policy</a> covers its own website. Apple provides iCloud Mail under its own <a href="https://www.apple.com/legal/privacy/en-ww/">privacy policy</a>. Kit and I are the only ones who can see who subscribes. I don’t give your information to anyone else unless the law requires it, it’s needed to protect someone’s safety or my legal rights, or you ask me to.</p>
-                <p>Your information may be processed outside your country, including in the United States. For visitors from the EU, the UK and Switzerland, Cloudflare relies on the Data Privacy Framework and the Standard Contractual Clauses, as its data processing addendum explains. Kit relies on both as well, and keeps the list of subscribers in the United States, as its data processing addendum explains. Apple relies on the Standard Contractual Clauses, as its privacy policy explains. Where a law, such as China’s, needs your separate consent before data leaves your country, I’ll ask for it before doing anything beyond reading your first message. If you’re in mainland China, please email me before you sign up for the newsletter, so that I can ask you first.</p>
-            </div>
-        </section><section class="part" aria-labelledby="rights-h">
-            <h2 id="rights-h">Your rights</h2>
-            <div>
-                <p>Wherever you live, you can ask me to show you what I hold about you, correct it, delete it, limit or stop how I use it, send it to you or someone else, and explain who has it. Where I rely on your consent, you can withdraw it at any time. You can delete what your browser saved at any time, as the <a href="/cookies/#choices">cookie policy</a> explains. Using these rights will never mean worse treatment.</p>
-                <p>Email <a href="mailto:hello@zivyu.dev">hello@zivyu.dev</a> with “Privacy request” in the subject. It’s free. I may ask for just enough to confirm it’s you, and someone you’ve authorised can ask for you. I’ll answer within one month, or sooner if your law requires. If you disagree with my answer, reply with “Appeal” and I’ll review it within 45 days.</p>
-                <p>You can also complain to the data protection authority where you live, for example your national authority in the EU (listed by the <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en">EDPB</a>), the UK’s <a href="https://ico.org.uk/">ICO</a>, Switzerland’s <a href="https://www.edoeb.admin.ch/">FDPIC</a>, or Hong Kong’s <a href="https://www.pcpd.org.hk/">PCPD</a>.</p>
-            </div>
-        </section><section class="part" aria-labelledby="places-h">
-            <h2 id="places-h">Extra notes for some places</h2>
-            <div>
-                <ul>
-                    <li><strong>Hong Kong.</strong> To send you my newsletter about building software with AI I use only your address, and only after you’ve agreed by confirming. By confirming, you also agree to the “Built with Kit” link described above, which promotes Kit’s email service. I don’t use your address to advertise anything else. Tell me to stop at any time, with the unsubscribe link or by email, and it costs you nothing.</li>
-                    <li><strong>United States.</strong> In the last 12 months I collected identifiers (IP and email address), approximate location, newsletter sign-up details, internet activity (Cloudflare’s logs, and opens and clicks in my newsletter) and the content of emails, from you and your browser, for the purposes above. I don’t sell or share personal information or use it for targeted ads or profiling, and I treat a Global Privacy Control signal as an opt-out, which already applies to everyone. I don’t use sensitive information.</li>
-                    <li><strong>Canada and Quebec.</strong> I’m the person in charge of protecting personal information. Nothing on this site identifies, locates or profiles you, and nothing is saved in your browser until you ask for it. If you sign up for the newsletter, Kit estimates where you are and records what you open and click, as described above.</li>
-                    <li><strong>Brazil.</strong> My email address is your channel for every LGPD request. You can also complain to the ANPD.</li>
-                    <li><strong>India.</strong> I handle grievances at the email above. You can nominate someone to act for you, go to the Data Protection Board of India if you’re not satisfied, and ask for this policy in English or any language in the Eighth Schedule of the Constitution.</li>
-                    <li><strong>China.</strong> You can ask for an explanation of how your information is handled, and close relatives of someone who has died can use some rights for them.</li>
-                </ul>
-            </div>
-        </section><section class="part" aria-labelledby="other-h">
-            <h2 id="other-h">Security, children and changes</h2>
-            <div>
-                <p>The site uses an encrypted connection (HTTPS), and I collect as little as I can. If a breach puts your information at risk, I’ll tell the authorities and you as the law requires, within 72 hours under the GDPR.</p>
-                <p>Links to other sites, such as my social media accounts, take you to services with their own privacy policies. Those apply once you’re there.</p>
-                <p>This site and the newsletter are meant for adults. I don’t knowingly collect information from anyone under 18, and I’ll delete it if I find I have.</p>
-                <p>If I change this policy I’ll update the version and date above. If the change affects the newsletter, I’ll also email everyone who gets it. If a change ever needs your consent, I’ll ask for it before it applies.</p>
-            </div>
+            <ul>
+                <li>I don’t sell or share your information, and there are no ads, analytics or trackers on this site.</li>
+                <li>Nothing on this site makes automated decisions about you, builds a profile of you or tailors ads to you.</li>
+                <li>Cloudflare hosts the site. It sees your IP address, as any host does, and may set short-lived security cookies to block attacks.</li>
+                <li>The site sets no cookies. It remembers light mode in your browser, only if you switch to it.</li>
+                <li>If you email me, I use your message only to reply. That doesn’t sign you up for my newsletter.</li>
+                <li>If you signed up for my newsletter, the email service I use stores your address and sends you each issue. The service records whether you open an issue, what you click and roughly where you are. You can unsubscribe at any time, for free.</li>
+                <li>You can ask me to see, correct or delete your information at any time, for free.</li>
+            </ul>
         </section>
-    </div></div>
-  </main>
-</div>
-<footer class="foot">
-  <div class="foot-a"><a class="brand" href="/"><svg class="logo" viewBox="0 0 176 177.44" aria-hidden="true"><path fill="#17753d" d="M18 141.44 H158 A18 18 0 0 1 158 177.44 H18Z"/><path fill="currentColor" d="M5.96 18.06 A70.31 70.31 0 0 1 100.04 18.06 A34.31 34.31 0 0 0 145.96 18.06 A18 18 0 0 1 170.15 44.72 L30.15 172.72 A18 18 0 0 1 5.85 146.15 L100.86 59.29 A70.31 70.31 0 0 1 75.96 44.81 A34.31 34.31 0 0 0 30.04 44.81 A18 18 0 0 1 5.96 18.06Z"/></svg><span>Ziv Yu</span></a><p>© 2026 Ziv Yu. Software engineer, <span class="nb">co-founder</span> of LarpCrew.</p><ul class="soc"><li><a href="https://www.instagram.com/zivyudev/" aria-label="Ziv on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M8 3.5h8A4.5 4.5 0 0 1 20.500 8v8a4.500 4.500 0 0 1-4.500 4.500H8A4.500 4.500 0 0 1 3.500 16V8A4.500 4.500 0 0 1 8 3.500Z"/><circle cx="12" cy="12" r="3.900" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.800" cy="7.200" r="1.200" fill="currentColor"/></svg></a></li><li><a href="https://www.youtube.com/@zivyudev" aria-label="Ziv on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 5.500C9 5 15 5 19 5.500A2.800 2.800 0 0 1 21.500 8C22 10.500 22 13.500 21.500 16A2.800 2.800 0 0 1 19 18.500C15 19 9 19 5 18.500A2.800 2.800 0 0 1 2.500 16C2 13.500 2 10.500 2.500 8A2.800 2.800 0 0 1 5 5.500ZM10 8.800V15.200L15.500 12Z"/></svg></a></li><li><a href="https://www.linkedin.com/in/zivyudev/" aria-label="Ziv on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9.500H7.600V20.500H4ZM5.800 3.800A2.100 2.100 0 1 1 5.790 8 2.100 2.100 0 0 1 5.800 3.800ZM10 9.500H13.400V11C14.200 9.800 15.400 9.200 16.900 9.200 19.600 9.200 20.800 11 20.800 13.900V20.500H17.200V14.600C17.200 13.100 16.700 12.300 15.500 12.300 14.200 12.300 13.600 13.200 13.600 14.700V20.500H10Z"/></svg></a></li><li><a href="https://x.com/zivyudev" aria-label="Ziv on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.200" d="M4.500 4.500H8L19.500 19.500H16ZM19 4.500L13.300 11M10.500 14L5 19.500"/></svg></a></li></ul></div>
-  <ul class="foot-l"><li><a href="/tutorial/vibe-coding/">Free pack</a></li><li><a href="/tutorial/">Tutorials</a></li><li><a href="/profile/">Profile</a></li></ul>
-  <ul class="foot-l"><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookies/">Cookies</a></li></ul>
-</footer>
-<script src="/static/script.js?v=5"></script>
+
+        <section class="part" aria-labelledby="who-h">
+            <h2 id="who-h">Who is responsible</h2>
+            <p>I am: Ziv Yu, reachable at <a href="mailto:hello@zivyu.dev">hello@zivyu.dev</a>. I handle every privacy question myself, so wherever a law asks for a privacy officer, data protection officer, person in charge or grievance officer, contact me at that address.</p>
+        </section>
+
+        <section class="part" aria-labelledby="collect-h">
+            <h2 id="collect-h">What I collect and why</h2>
+            <h3>Visiting the site</h3>
+            <p>Cloudflare delivers these pages. With each visit it receives your IP address, the page you asked for, the time, the page that sent you here, and your browser and device type. It uses this to deliver the site and protect it from attacks and bots. In my Cloudflare account I see only totals, plus details of requests it blocked as threats. Cloudflare Web Analytics is turned off.</p>
+            <p>How Cloudflare handles this data, how long it keeps it and where it stores it are set out in Cloudflare’s <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a> and its <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">data processing addendum</a> with me.</p>
+            <p class="small">Legal basis: legitimate interests (GDPR Article 6(1)(f)), because a site can’t be delivered or kept safe without it.</p>
+
+            <h3>Your browser</h3>
+            <p>If you switch to light mode, your browser remembers it so the site opens that way next time. That stays on your device and I can’t see it. Every item is listed in the <a href="/cookies/">cookie policy</a>.</p>
+            <p class="small">Legal basis: it’s saved only because you asked for it, which the ePrivacy rules treat as strictly necessary. Kept until you switch back to dark mode or clear this site’s data in your browser.</p>
+
+            <h3>Emailing me</h3>
+            <p>If you email me, I get your address, your name if you give it, and whatever you send. I use it only to reply and to keep a record of our conversation. Email sent to my address goes to my iCloud Mail inbox, run by Apple. Please don’t send sensitive details such as health, money or ID documents. You never have to give me any information. If you’d rather not, that’s fine; I just won’t be able to reply.</p>
+            <p class="small">Legal basis: legitimate interests in answering messages, or steps you ask me to take before we work together (GDPR Article 6(1)(b)). Kept for 1 year after our last message, then deleted.</p>
+        </section>
+
+        <section class="part" id="newsletter" aria-labelledby="news-h">
+            <h2 id="news-h">Getting my newsletter</h2>
+            <p>This site no longer has a sign-up form. This section is for everyone who signed up while it did. When you signed up, I collected your email address, when and through which form you signed up, and that you confirmed. I use them to send you my newsletter and to show that you agreed. It’s about building software with AI: tutorials, short notes from me and links to things worth reading. Your address is all you needed to give.</p>
+            <p>You get it only if you clicked the button in the confirmation email.</p>
+            <p>I send it with Kit, an email service. When you pressed the sign-up button, Kit got your address and your IP address, and estimated your city and country. The button in the confirmation email opens a page on Kit’s website.</p>
+            <p>I won’t use your address to advertise anything, mine or anyone else’s, unless I ask you first and you say yes. The one exception is a small “Built with Kit” link, which Kit adds to emails sent on its free plan. It’s in the confirmation email and in each issue, it promotes Kit’s own service, and I can’t remove it on that plan. I use Kit as a customer, and I’m not affiliated with it in any other way. Kit doesn’t sponsor the newsletter or pay me.</p>
+            <p>The newsletter records something this site doesn’t. Each issue has a tiny invisible image in it, and its links pass through Kit, so Kit and I can see whether you opened it, what you clicked and roughly where you were. I use this only to see which topics help and to stop writing to people who no longer read it. If you turn off remote images in your email app, an issue counts as opened only when you click something in it. Once you unsubscribe, there are no new issues to record.</p>
+            <p>You can unsubscribe at any time, for free and without giving a reason, with the link at the bottom of every issue or by writing to <a href="mailto:hello@zivyu.dev">hello@zivyu.dev</a>. If you reply to an issue, I treat your reply like any other email to me.</p>
+            <p class="small">Legal basis: your consent (GDPR Article 6(1)(a)), both for the newsletter and for what it records. You can withdraw it at any time, and that doesn’t affect what was sent before. Kept while you’re subscribed. If you never confirmed, I delete your details within 3 months of your signing up. After you unsubscribe, your address stays in Kit, marked as unsubscribed, so that I don’t email you again and can show that you had agreed (legitimate interests, GDPR Article 6(1)(f)). I keep it for 3 years after you unsubscribe, then delete it with everything kept beside it, or sooner if you ask and no law says I must keep it.</p>
+        </section>
+
+        <section class="part" aria-labelledby="share-h">
+            <h2 id="share-h">Who else handles it</h2>
+            <p>Only Cloudflare, Inc. (United States), which hosts the site, Kit Inc. (United States), which sends my newsletter, and Apple, which runs my iCloud Mail inbox. Cloudflare and Kit act on my instructions under written terms. Kit’s terms are in its <a href="https://kit.com/dpa">data processing addendum</a>, and its <a href="https://kit.com/privacy">privacy policy</a> covers its own website. Apple provides iCloud Mail under its own <a href="https://www.apple.com/legal/privacy/en-ww/">privacy policy</a>. Kit and I are the only ones who can see who subscribes. I don’t give your information to anyone else unless the law requires it, it’s needed to protect someone’s safety or my legal rights, or you ask me to.</p>
+            <p>Your information may be processed outside your country, including in the United States. For visitors from the EU, the UK and Switzerland, Cloudflare relies on the Data Privacy Framework and the Standard Contractual Clauses, as its data processing addendum explains. Kit relies on both as well, and keeps the list of subscribers in the United States, as its data processing addendum explains. Apple relies on the Standard Contractual Clauses, as its privacy policy explains. Where a law, such as China’s, needs your separate consent before data leaves your country, I’ll ask for it before doing anything beyond reading your first message.</p>
+        </section>
+
+        <section class="part" aria-labelledby="rights-h">
+            <h2 id="rights-h">Your rights</h2>
+            <p>Wherever you live, you can ask me to show you what I hold about you, correct it, delete it, limit or stop how I use it, send it to you or someone else, and explain who has it. Where I rely on your consent, you can withdraw it at any time. You can delete what your browser saved at any time, as the <a href="/cookies/#choices">cookie policy</a> explains. Using these rights will never mean worse treatment.</p>
+            <p>Email <a href="mailto:hello@zivyu.dev">hello@zivyu.dev</a> with “Privacy request” in the subject. It’s free. I may ask for just enough to confirm it’s you, and someone you’ve authorised can ask for you. I’ll answer within one month, or sooner if your law requires. If you disagree with my answer, reply with “Appeal” and I’ll review it within 45 days.</p>
+            <p>You can also complain to the data protection authority where you live, for example your national authority in the EU (listed by the <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en">EDPB</a>), the UK’s <a href="https://ico.org.uk/">ICO</a>, Switzerland’s <a href="https://www.edoeb.admin.ch/">FDPIC</a>, or Hong Kong’s <a href="https://www.pcpd.org.hk/">PCPD</a>.</p>
+        </section>
+
+        <section class="part" aria-labelledby="places-h">
+            <h2 id="places-h">Extra notes for some places</h2>
+            <ul>
+                <li><strong>Hong Kong.</strong> To send you my newsletter about building software with AI I use only your address, and only if you agreed by confirming. By confirming, you also agreed to the “Built with Kit” link described above, which promotes Kit’s email service. I don’t use your address to advertise anything else. Tell me to stop at any time, with the unsubscribe link or by email, and it costs you nothing.</li>
+                <li><strong>United States.</strong> In the last 12 months I collected identifiers (IP and email address), approximate location, newsletter sign-up details, internet activity (Cloudflare’s logs, and opens and clicks in my newsletter) and the content of emails, from you and your browser, for the purposes above. I don’t sell or share personal information or use it for targeted ads or profiling, and I treat a Global Privacy Control signal as an opt-out, which already applies to everyone. I don’t use sensitive information.</li>
+                <li><strong>Canada and Quebec.</strong> I’m the person in charge of protecting personal information. Nothing on this site identifies, locates or profiles you, and nothing is saved in your browser until you ask for it. If you get the newsletter, Kit estimates where you are and records what you open and click, as described above.</li>
+                <li><strong>Brazil.</strong> My email address is your channel for every LGPD request. You can also complain to the ANPD.</li>
+                <li><strong>India.</strong> I handle grievances at the email above. You can nominate someone to act for you, go to the Data Protection Board of India if you’re not satisfied, and ask for this policy in English or any language in the Eighth Schedule of the Constitution.</li>
+                <li><strong>China.</strong> You can ask for an explanation of how your information is handled, and close relatives of someone who has died can use some rights for them.</li>
+            </ul>
+        </section>
+
+        <section class="part" aria-labelledby="other-h">
+            <h2 id="other-h">Security, children and changes</h2>
+            <p>The site uses an encrypted connection (HTTPS), and I collect as little as I can. If a breach puts your information at risk, I’ll tell the authorities and you as the law requires, within 72 hours under the GDPR.</p>
+            <p>Links to other sites, such as LinkedIn and GitHub, take you to services with their own privacy policies. Those apply once you’re there.</p>
+            <p>This site and the newsletter are meant for adults. I don’t knowingly collect information from anyone under 18, and I’ll delete it if I find I have.</p>
+            <p>If I change this policy I’ll update the version and date above. If the change affects the newsletter, I’ll also email everyone who gets it. If a change ever needs your consent, I’ll ask for it before it applies.</p>
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+        <p>© 2026 Ziv Yu · <a href="/privacy/">Privacy policy</a> · <a href="/cookies/">Cookie policy</a></p>
+    </footer>
+
+    <script src="/static/script.js?v=6"></script>
 </body>
 </html>

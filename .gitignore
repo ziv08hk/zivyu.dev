@@ -13,7 +13,6 @@
 !/index.html
 !/404.html
 !/pages/
-!/tutorial/
 !/robots.txt
 !/.well-known/
 !/sitemap.xml
@@ -27,19 +26,11 @@
 # licence sits in its own folder.
 !/static/
 
-# Images: the photos, a share image once added, and the small drawings the
-# pages and styles load.
+# Images: the photo, and a share image once added.
 /static/image/*
-!/static/image/me.jpg
-!/static/image/me-*.jpg
 !/static/image/me-*.webp
 !/static/image/me-*.png
 !/static/image/share.png
-!/static/image/chevron.svg
-!/static/image/cross.svg
-!/static/image/highlight.svg
-!/static/image/tick.svg
-!/static/image/tick-ink.svg
 
 # Inside the folders above: no notes, OS files or editor leftovers
 *.md

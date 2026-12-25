@@ -1,22 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-    The list of pages search engines should find. Add a line here whenever a
-    new page is added to the site.
-    /links and 404.html are left out on purpose.
--->
+<!-- The pages search engines should find. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url><loc>https://zivyu.dev/</loc></url>
-    <url><loc>https://zivyu.dev/profile/</loc></url>
-    <url><loc>https://zivyu.dev/tutorial/</loc></url>
-    <url><loc>https://zivyu.dev/tutorial/vibe-coding/</loc></url>
-    <url><loc>https://zivyu.dev/tutorial/vibe-coding/plan/</loc></url>
-    <url><loc>https://zivyu.dev/tutorial/vibe-coding/tell-the-ai/</loc></url>
-    <url><loc>https://zivyu.dev/tutorial/vibe-coding/prove-it-works/</loc></url>
-    <url><loc>https://zivyu.dev/tutorial/vibe-coding/debug/</loc></url>
-    <url><loc>https://zivyu.dev/tutorial/vibe-coding/secure/</loc></url>
-    <url><loc>https://zivyu.dev/tutorial/vibe-coding/ship-safely/</loc></url>
-    <url><loc>https://zivyu.dev/tutorial/vibe-coding/run-without-you/</loc></url>
-    <url><loc>https://zivyu.dev/contact/</loc></url>
     <url><loc>https://zivyu.dev/privacy/</loc></url>
     <url><loc>https://zivyu.dev/cookies/</loc></url>
 </urlset>

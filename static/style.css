@@ -158,9 +158,6 @@ main ul { list-style: none; padding: 0; }
 main li { position: relative; margin-bottom: 0.4rem; padding-left: 2ch; }
 main li::before { content: "-"; content: "-" / ""; position: absolute; left: 0; color: var(--muted); }
 
-main code { font-family: var(--mono); font-size: 0.9375em; overflow-wrap: anywhere; }
-main code::before, main code::after { content: "`"; content: "`" / ""; color: var(--muted); }
-
 /* A "---" rule between sections */
 .part { margin-top: 2rem; }
 .part::before { content: "---"; content: "---" / ""; display: block; margin-bottom: 1.75rem; color: var(--line); font-family: var(--mono); }
@@ -175,16 +172,7 @@ main code::before, main code::after { content: "`"; content: "`" / ""; color: va
 .whoami { margin-left: 0.5ch; color: var(--muted); font-weight: 400; }
 .whoami::after { content: "_"; content: "_" / ""; color: var(--green); }
 
-.top { display: grid; }
-.top > * { min-width: 0; }
 .top p:last-child { margin-bottom: 0; }
-.photo { position: relative; order: -1; width: 11rem; margin-bottom: 1.5rem; }
-.photo img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
-
-@media (min-width: 60rem) {
-    .top { max-width: none; grid-template-columns: var(--read) 17rem; justify-content: space-between; align-items: center; }
-    .photo { order: 0; width: auto; margin-bottom: 0; }
-}
 
 .reach { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-family: var(--mono); font-size: 1rem; }
 
@@ -221,13 +209,6 @@ main .accounts li::before, main .accounts a::before, main .accounts a::after { c
 .accounts b { font-weight: 600; }
 .accounts span { color: var(--muted); font-family: var(--mono); font-size: 1rem; overflow-wrap: anywhere; }
 
-/* ---------- Policies ---------- */
-
-.policy h3 { margin: 2rem 0 0.5rem; }
-.policy h2 + h3 { margin-top: 0; }
-.facts { display: grid; grid-template-columns: 10.5rem 1fr; gap: 0.25rem 1rem; }
-.facts dd { margin: 0; }
-
 /* ---------- Phones ---------- */
 
 @media (max-width: 40rem) {
@@ -241,7 +222,6 @@ main .accounts li::before, main .accounts a::before, main .accounts a::after { c
     .skills th, .skills td { padding-right: 0.6rem; }
     .skills thead th { font-size: 0.875rem; }
     .level::before { display: block; margin: 0; }
-    .facts { grid-template-columns: 1fr; }
 }
 
 /* ---------- Access and print ---------- */
@@ -260,8 +240,6 @@ main .accounts li::before, main .accounts a::before, main .accounts a::after { c
     html { font-size: 70%; }
     .site-header, .skip, .site-footer { display: none; }
     main { padding: 0; }
-    .top { grid-template-columns: 1fr 11rem; align-items: center; }
-    .photo { order: 0; margin: 0; }
     main > * { max-width: none; }
     .part { margin-top: 1rem; }
     .part::before { margin-bottom: 0.75rem; }

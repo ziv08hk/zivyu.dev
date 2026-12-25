@@ -1,6 +1,5 @@
 # One rule per line: the address on this site, where it goes, and how.
-# 302 sends the visitor to the other address. 200 shows a file from pages/
-# without changing the address.
+# 302 is a temporary redirect and 301 a permanent one.
 
 # The site is one page now. Addresses from the earlier version lead to it.
 /profile / 302
@@ -11,18 +10,10 @@
 /links/* /#contact 302
 /tutorial / 302
 /tutorial/* / 302
-
-# The policies are kept in pages/, but their addresses don't say so.
-/privacy /privacy/ 301
-/privacy/index.html /privacy/ 301
-/privacy/ /pages/privacy/ 200
-/pages/privacy /privacy/ 301
-/pages/privacy/ /privacy/ 301
-/cookies /cookies/ 301
-/cookies/index.html /cookies/ 301
-/cookies/ /pages/cookies/ 200
-/pages/cookies /cookies/ 301
-/pages/cookies/ /cookies/ 301
+/privacy / 302
+/privacy/* / 302
+/cookies / 302
+/cookies/* / 302
 
 # These two are for GitHub, not the website.
 /README.md / 301

@@ -12,7 +12,6 @@
 !/LICENSE
 !/index.html
 !/404.html
-!/pages/
 !/robots.txt
 !/.well-known/
 !/sitemap.xml
@@ -25,12 +24,6 @@
 # Styles, scripts and the self-hosted fonts the CSS loads. Each font's
 # licence sits in its own folder.
 !/static/
-
-# Images: the photo, and a share image once added.
-/static/image/*
-!/static/image/me-*.webp
-!/static/image/me-*.png
-!/static/image/share.png
 
 # Inside the folders above: no notes, OS files or editor leftovers
 *.md
